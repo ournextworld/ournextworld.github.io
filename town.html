@@ -324,16 +324,19 @@ header{background:rgba(247,241,230,.95)}
 .lead2{color:var(--ink)}
 @media(max-width:820px){.brandwrap{gap:8px}.brand{font-size:12.5px;letter-spacing:.1em}.pgname{font-size:14px}.build{font-size:11.5px;top:8px;left:8px}}
 #introBtn,#intro,#icardWrap{display:none!important}
+.hotbtn{background:#e0684b!important;color:#fff!important;border-color:#e0684b!important}
+.hotbtn .ic{stroke:#fff}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <div class="brandwrap"><a class="brand" href="index.html">OUR <span>NEXT</span> WORLD</a><span class="pgname">1万人の町 <small>Ver.0.6</small></span></div>
+    <div class="brandwrap"><a class="brand" href="index.html">OUR <span>NEXT</span> WORLD</a><span class="pgname">1万人の町 <small>Ver.0.7</small></span></div>
     <div class="status" id="status"></div>
     <div class="tools">
       <button class="btn intro-btn" id="introBtn" aria-label="はじめに"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2V5z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2V5z"/></svg>はじめに</button>
       <button class="btn" id="mapBtn" aria-label="町を探索"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span class="bl"> 町を探索</span></button>
+      <button class="btn hotbtn" id="storyBtn" aria-label="これまでの町づくり（動画）"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="bl"> 動画で見る</span></button>
       <button class="btn" id="listBtn" aria-label="施設一覧"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span class="bl"> 施設一覧</span></button>
       <button class="btn" id="logBtn" aria-label="更新履歴"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="bl"> 更新履歴</span></button>
     </div>
@@ -531,6 +534,7 @@ header{background:rgba(247,241,230,.95)}
   </main>
 </div>
 
+<script src="videos.js"></script>
 <script>
 /* ===== データ部分 =====
    動画が増えたら、ここ（本番では施設ごとのファイル）に追記するだけでマップに反映される想定。
@@ -581,7 +585,7 @@ const PLACES=[
   issues:["米・野菜以外の食料（肉・魚・油・小麦）をどうするか","農繁期に人手が足りるか","水・燃料・肥料をどこから調達するか"],
   question:"週に何時間なら、町の畑仕事に参加してもいいと思いますか？",
   links:["board","dam","power","school","compost","mill"],
-  video:"「1万人の町」#02 にんじん ／ #03 米と野菜",
+  video:"「1万人の町」#02 にんじん ／ #03 米と野菜",vids:["t01","n01","t02","t021","t022"],
   log:[
     {d:"2026/11/19",ver:"Ver.0.3",txt:"動画#03の計算を反映：米・野菜の作業時間（試算）と出典を追加。掲示板の募集枠を月別の試算に置き換え"},
     {d:"2026/11/19",ver:"Ver.0.2",txt:"町の絵を新しい俯瞰図に差し替え。精米所・堆肥場などの予定地を追加"},
@@ -601,7 +605,7 @@ const PLACES=[
   issues:["教える人をどう確保するか（町の職業人との兼任？）","職業実践の受け入れ先は足りるか","共通教育の範囲をどこまでにするか"],
   question:"あなたが16歳のとき、どんな現場で学んでみたかったですか？",
   links:["farm","power","public"],
-  video:"学校シリーズ",
+  video:"学校シリーズ",vids:["s01","s02","s03","s04"],
   log:[{d:"2026/11/17",ver:"Ver.0.1",txt:"学校エリアを公開。教育の方向性（仮説）を掲載"}]},
  {id:"power",em:"⚡",name:"電力エリア",x:85,y:13,status:"open",
   kicker:"風車・太陽光・蓄電",
@@ -618,7 +622,7 @@ const PLACES=[
   links:["dam","school","farm","house"],
   video:"電力編（制作予定）",
   log:[{d:"2026/11/17",ver:"Ver.0.1",txt:"電力エリアを「検証予定」として追加"}]},
- {id:"dam",em:"💧",name:"水源・ダム",x:43,y:16,status:"soon",links:["power","farm"]},
+ {id:"dam",em:"💧",name:"水源・ダム",x:43,y:16,status:"soon",vids:["t05"],links:["power","farm"]},
  {id:"board",em:"📋",name:"今日の募集",x:59,y:52,status:"board"},
  {id:"forest",em:"🌲",name:"森林・木材",x:10,y:52,status:"soon"},
  {id:"public",em:"🏛️",name:"広場・市場",x:47,y:58,status:"soon",links:["school"]},
@@ -628,7 +632,7 @@ const PLACES=[
  {id:"port",em:"⚓",name:"港・漁業",x:91,y:91,status:"soon"},
  {id:"lotA",em:"🏗️",name:"住宅の予定地",x:22,y:69,status:"lot",plan:"住宅編の検証が進んだら、ここに家やマンションが建ちます。1万人が暮らす町は、検証とともに少しずつ育っていきます。",links:["house"]},
  {id:"lotB",em:"🪧",name:"これから考える場所",x:45,y:83,status:"lot",plan:"何をつくるかは、まだ決まっていません。これから一緒に考えていく余白です。"},
- {id:"jousui",em:"🚰",name:"浄水場",status:"lot",nomap:true,plan:"ダムから来た水をきれいにして、町じゅうに届ける施設。水道編で検証中です。"},
+ {id:"jousui",em:"🚰",name:"浄水場",status:"lot",nomap:true,vids:["t05"],plan:"ダムから来た水をきれいにして、町じゅうに届ける施設。水道編で検証中です。"},
  {id:"mill",em:"🍚",name:"精米所・倉庫",status:"lot",nomap:true,plan:"とれた米を精米し、1年分を保存しておく施設。102haの田んぼの米が食卓に届くまでには、この「保存して届ける」段階が欠かせません。"},
  {id:"compost",em:"🍂",name:"堆肥場",status:"lot",nomap:true,plan:"生ごみや落ち葉、稲わらを堆肥にして畑に戻す場所。ごみ処理と農業をつなぐ「循環」の要になります。",links:["farm"]},
  {id:"care",em:"🧸",name:"保育・高齢者ケア",status:"lot",nomap:true,plan:"保育施設と高齢者ケア施設。どんな形にするかは今後検討します。"},
@@ -669,7 +673,8 @@ PLACES.forEach(p=>(p.links||[]).forEach(id=>{
 $("#links").innerHTML=lines;
 
 function setActive(id){document.querySelectorAll(".hs").forEach(h=>h.classList.toggle("active",h.id==="hs-"+id))}
-function show(html){$("#pi").innerHTML=html;$("#panel").scrollTop=0;$("#panel").classList.add("open")}
+const vidBlock=(p,h)=>(p.vids&&p.vids.length)?`<h3>${h||"この場所の動画"}</h3>${p.vids.map(id=>vRow(id)).join("")}`:"";
+function show(html){vStopAll();$("#pi").innerHTML=html;$("#panel").scrollTop=0;$("#panel").classList.add("open")}
 
 
 /* ===== ぱっと見で分かる図（施設パネル用） ===== */
@@ -714,13 +719,14 @@ power:`
 const SHORT={farm:"1万人が1年間食べる米と野菜を、町の田畑で育てたら？",school:"みんなに必要なことは、みんなで学ぶ。その先は、一人ひとりが自分の道を選ぶ。",power:"町で使う電気を、町の中でどこまでつくれる？ これから検証します。"};
 
 function openPlace(id){
-  const p=byId[id];setActive(id);
+  const p=byId[id];setActive(id);gcEvent("place-"+id,"施設："+p.name);
   if(p.status==="board"){showBoard();scrollToSpot(p);return}
   if(p.status==="lot"){
     const ln=(p.links||[]).map(l=>`<button class="chip" data-go="${l}">${byId[l].em} ${byId[l].name}${SUFFIX[byId[l].status]}</button>`).join("");
     show(`<div class="kicker">🪧 予定地（いまは空き地）</div><h2>${p.em} ${p.name}</h2>
     <p class="lead">${p.plan}</p>
     <p style="font-size:13px;color:var(--ink2);line-height:1.8">動画で検証が進んだら、この空き地に建物が建ちます。町は動画とともに少しずつ育っていきます。</p>
+    ${vidBlock(p,"検証中の動画")}
     ${ln?`<h3>つながる予定の分野</h3><div class="chips">${ln}</div>`:""}
     <h3></h3><div class="q">${p.name==="これから考える場所"?"この土地に、どんな施設があったらいいと思いますか？":"この施設について、検証してほしいことはありますか？"}</div>`);
     $("#pi").querySelectorAll("[data-go]").forEach(c=>c.onclick=()=>openPlace(c.dataset.go));
@@ -729,6 +735,7 @@ function openPlace(id){
   if(p.status==="soon"){
     show(`<div class="kicker">準備中のエリア</div><h2>${p.em} ${p.name}</h2>
     <p class="lead">このエリアは、動画で検証が進んだら公開します。町は動画とともに少しずつ育っていきます。</p>
+    ${vidBlock(p,"検証中の動画")}
     <div class="q">このエリアについて、検証してほしいことはありますか？</div>`);
     scrollToSpot(p);return;
   }
@@ -742,7 +749,7 @@ function openPlace(id){
    <div class="q">${p.question}</div>
    <h3>つながっている分野</h3>
    <div class="chips">${p.links.map(l=>`<button class="chip" data-go="${l}">${byId[l].em} ${byId[l].name}${SUFFIX[byId[l].status]}</button>`).join("")}</div>
-   <h3>関連動画</h3><div class="video"><span class="play">▶</span>${p.video}<br>（本番ではここに動画を埋め込み）</div>
+   ${p.vids?vidBlock(p,"関連動画"):`<h3>関連動画</h3><div class="video"><span class="play">▶</span>${p.video}</div>`}
    <h3>もっとくわしく</h3>
    <details><summary>数字の一覧と根拠</summary><div class="nums">${nums}</div></details>
    <details><summary>この施設の役割</summary><div><ul class="plain">${p.role.map(r=>`<li>${r}</li>`).join("")}</ul></div></details>
@@ -797,6 +804,7 @@ function showBoard(){
     <li>含まないもの：町の中で届ける作業、保存・保管、機械の整備、種や資材の調達、加工</li>
    </ul></div></details>
   <p class="boardnote">※ 町の住人は架空なので「何人が応募済みか」は表示していません。表示しているのは「必要な枠の数」の試算です。</p>
+  <h3>この募集の考え方を動画で</h3>${vRow("t03")}
   <h3>つながっている分野</h3><div class="chips"><button class="chip" data-go="farm">🌾 農業エリア</button><button class="chip" data-go="compost">🍂 堆肥場（予定地）</button></div>
   <h3></h3><div class="q">8月は1日約${all[7]}枠。町の人だけで、毎日これだけの手が集まると思いますか？</div>`);
   $("#pi").querySelectorAll("[data-go]").forEach(c=>c.onclick=()=>openPlace(c.dataset.go));
@@ -824,10 +832,20 @@ function list(){
   $("#pi").querySelectorAll("[data-go]").forEach(c=>c.onclick=()=>openPlace(c.dataset.go));
 }
 
+function story(){
+  setActive(null);
+  show(`<div class="kicker">動画で見る</div><h2>▶ これまでの町づくり</h2>
+   <p class="lead2">この町がどうやって生まれ、育ってきたか。最初から順番に見られます。</p>
+   ${TOWN_ORDER.map((id,i)=>vRow(id,String(i+1).padStart(2,"0"))).join("")}
+   <p style="font-size:12.5px;color:var(--ink2)">新しい回ができるたびに、ここに増えていきます。</p>
+   <h3>学校の動画</h3>${["s01","s02","s03","s04"].map(id=>vRow(id)).join("")}`);
+  gcEvent("town-story","これまでの町づくりを開いた");
+}
+
 function allLogs(){
   setActive(null);
   const SITE={em:"📖",name:"サイト全体"};
-  const siteLog=[{d:"2026/12/14",ver:"Ver.0.6",txt:"町の地図を、今の技術を活かした現代の町の絵に描き直し。サイト全体のデザインを新しいトップページにそろえた。町は検証が進むたびに建物が増えていく「建設中」の地図に",p:SITE},{d:"2026/12/10",ver:"Ver.0.5",txt:"トップの一言を「生きるために、時間を使える社会。」に。はじめにに3行の要約、お金の図に具体例を追加。施設一覧を公開状況で整理",p:SITE},{d:"2026/12/10",ver:"Ver.0.4",txt:"「はじめに」を追加：この町が目指すもの・今の社会との違い・お金の考え方・検証すること",p:SITE}];
+  const siteLog=[{d:"2026/12/14",ver:"Ver.0.7",txt:"動画を追加。施設をタップするとその場所の動画が見られるように。「動画で見る」から、町づくりを最初から順番に見られる",p:SITE},{d:"2026/12/14",ver:"Ver.0.6",txt:"町の地図を、今の技術を活かした現代の町の絵に描き直し。サイト全体のデザインを新しいトップページにそろえた。町は検証が進むたびに建物が増えていく「建設中」の地図に",p:SITE},{d:"2026/12/10",ver:"Ver.0.5",txt:"トップの一言を「生きるために、時間を使える社会。」に。はじめにに3行の要約、お金の図に具体例を追加。施設一覧を公開状況で整理",p:SITE},{d:"2026/12/10",ver:"Ver.0.4",txt:"「はじめに」を追加：この町が目指すもの・今の社会との違い・お金の考え方・検証すること",p:SITE}];
   const all=siteLog.concat(PLACES.flatMap(p=>(p.log||[]).map(e=>({...e,p})))).sort((a,b)=>(a.sample?1:0)-(b.sample?1:0));
   show(`<div class="kicker">町の変化の記録</div><h2>🕘 更新履歴</h2>
   <p class="lead">どの部分を、いつ、なぜ変えたのか。町の変化はすべてここに残ります。</p>
@@ -835,8 +853,9 @@ function allLogs(){
 }
 
 $("#listBtn").onclick=list;
+$("#storyBtn").onclick=story;
 $("#logBtn").onclick=allLogs;
-$("#close").onclick=()=>{$("#panel").classList.remove("open");setActive(null);setView(view.s,view.x,view.y,true)};
+$("#close").onclick=()=>{vStopAll();$("#panel").classList.remove("open");setActive(null);setView(view.s,view.x,view.y,true)};
 $("#modeBtn").onclick=()=>{
   const on=document.body.classList.toggle("blueprint");
   $("#modeBtn").classList.toggle("on",on);
