@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Next World — 社会をおもしろくする計画</title>
+<meta name="description" content="人生に、もう少しワクワクがほしい人へ。当たり前の社会を、いっしょに組み替えてみる。町、学校、暮らしを想像して検証中。">
+<meta property="og:title" content="Our Next World — 社会をおもしろくする計画">
+<meta property="og:description" content="人生に、もう少しワクワクがほしい人へ。当たり前の社会を、いっしょに組み替えてみる。町、学校、暮らしを想像して検証中。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f1e6;--paper2:#efe5d3;--ink:#2f2820;--ink2:#6c604f;--line:#e0d3bc;--red:#c8553d;--green:#4f8468;--sky:#3f6f8f;--night:#1f2a33}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.k{font-family:"Kiwi Maru",serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* 試作バナー */
+.proto{background:#2f2820;color:#f7f1e6;font-size:12px;text-align:center;padding:6px 10px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(247,241,230,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;letter-spacing:.14em;font-size:15px;text-decoration:none}
+.logo span{color:var(--green)}
+nav a{text-decoration:none;font-size:13.5px;margin-left:18px;color:var(--ink2)}
+nav a:hover{color:var(--ink)}
+@media(max-width:640px){nav a.hide-s{display:none}nav a{margin-left:12px}}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 86px);display:flex;align-items:flex-start;overflow:hidden;color:var(--ink)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(240,246,246,.94) 0%,rgba(240,246,246,.8) 36%,rgba(240,246,246,0) 62%)}
+.hero .in{position:relative;z-index:1;padding:44px 20px 0;max-width:980px;margin:0 auto;width:100%}
+.eyebrow{font-size:12px;letter-spacing:.22em;opacity:.85}
+.hero h1{font-family:"Kiwi Maru",serif;font-weight:500;font-size:clamp(30px,6.4vw,56px);line-height:1.35;margin:10px 0 14px;word-break:keep-all;overflow-wrap:anywhere}
+.hero p{font-size:clamp(15px,2.2vw,18px);margin:0 0 22px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:12px 22px;font-weight:700;font-size:15px}
+.cta.dark{background:var(--ink);color:#fff}
+.scrollhint{position:absolute;z-index:1;bottom:16px;color:#fff;left:50%;transform:translateX(-50%);font-size:12px;opacity:.8;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,5px)}}
+
+/* section */
+section.s{padding:84px 0}
+.num{font-size:12px;letter-spacing:.18em;color:var(--ink2)}
+.s h2{font-family:"Kiwi Maru",serif;font-weight:500;font-size:clamp(24px,4.4vw,36px);line-height:1.45;margin:8px 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+.lead{font-size:16px;color:var(--ink2);margin:0 0 30px}
+
+/* future cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;border:0;padding:0;font:inherit;color:inherit;box-shadow:0 1px 0 var(--line);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(60,40,20,.12)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);font-size:11px;border-radius:99px;padding:2px 10px;color:var(--ink2)}
+.card .tx{padding:16px 18px 20px}
+.card h3{font-family:"Kiwi Maru",serif;font-weight:500;font-size:20px;margin:0 0 4px}
+.card p{margin:0;color:var(--ink2);font-size:14.5px}
+.like{text-align:center;margin-top:34px;font-size:15px;color:var(--ink2)}
+
+/* town */
+.town{background:var(--night);color:#f4efe6;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr}
+@media(max-width:760px){.town{grid-template-columns:1fr}}
+.town .img{min-height:320px;background:#000}
+.town .img img{width:100%;height:100%;object-fit:cover;display:block}
+.town .tx{padding:34px 30px}
+.town h3{word-break:keep-all;overflow-wrap:anywhere;font-family:"Kiwi Maru",serif;font-weight:500;font-size:26px;margin:4px 0 10px}
+.town p{color:#d7d0c2;font-size:15px;margin:0 0 20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.st{background:rgba(255,255,255,.07);border-radius:14px;padding:12px}
+.st small{display:block;font-size:11.5px;color:#bfb6a6}
+.st b{font-size:26px;font-family:"Kiwi Maru",serif;font-weight:500}
+.st i{font-style:normal;font-size:10.5px;background:#b98a3a;color:#fff;border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:3px}
+.town .cta{background:#f4efe6;color:var(--ink)}
+
+/* core */
+.core{text-align:center}
+.core h2{font-size:clamp(26px,5vw,42px)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;text-align:left}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+.three div{background:#fff;border-radius:18px;padding:18px}
+.three b{display:block;font-family:"Kiwi Maru",serif;font-weight:500;font-size:18px;margin:6px 0 4px}
+.three span{font-size:13.5px;color:var(--ink2)}
+.three em{font-style:normal;font-size:28px}
+
+/* what if */
+.wi{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}
+@media(max-width:760px){.wi{grid-template-columns:1fr}}
+.wi img{width:100%;border-radius:22px;display:block}
+.wilogo{display:inline-block;font-weight:700;letter-spacing:.12em;background:var(--ink);color:#fff;border-radius:8px;padding:2px 10px;font-size:13px}
+.qs{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.qs button{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;color:inherit;cursor:pointer;text-align:left}
+.qs button small{color:var(--ink2);font-size:11.5px;white-space:nowrap}
+
+/* closing */
+.end{background:linear-gradient(180deg,var(--paper),#efe2cf);text-align:center;padding:96px 0 70px}
+.end h2{font-family:"Kiwi Maru",serif;font-weight:500;font-size:clamp(26px,5vw,40px);margin:8px 0 10px}
+.end p{color:var(--ink2);margin:0 0 28px}
+.sns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.sns a{text-decoration:none;border:1px solid var(--ink);border-radius:99px;padding:9px 18px;font-size:14px;background:#fff}
+footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
+
+/* sheet */
+.sheet{position:fixed;inset:0;background:rgba(30,24,18,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet[hidden]{display:none}
+.sh{background:var(--paper);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 22px 30px;max-height:80svh;overflow:auto;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){.sheet{align-items:center}.sh{border-radius:22px}}
+.sh h3{font-family:"Kiwi Maru",serif;font-weight:500;font-size:24px;margin:4px 0 8px}
+.sh p{margin:0 0 14px}
+.sh .soon{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--ink2);margin-bottom:10px}
+.sh .x{float:right;border:1px solid var(--line);background:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.scrollhint{animation:none}}
+
+/* ===== 色の分化 ===== */
+.eyebrow span{display:inline-block;background:#3f8f6a;color:#fff;border-radius:99px;padding:3px 12px;letter-spacing:.14em;opacity:1}
+.hero .eyebrow{opacity:1}
+.hero mark{background:linear-gradient(transparent 58%,#ffd65c 58%,#ffd65c 92%,transparent 92%);color:inherit;padding:0 .05em}
+.hchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.hchips span{font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 11px;background:#fff}
+.hc1{color:#2a6a65;box-shadow:inset 0 0 0 1.5px #7cc6bf}.hc2{color:#8a4a26;box-shadow:inset 0 0 0 1.5px #e0a27b}
+.hc3{color:#8a5f10;box-shadow:inset 0 0 0 1.5px #e9c25e}.hc4{color:#23628f;box-shadow:inset 0 0 0 1.5px #8ec1e8}
+.cta.hot{background:#e0684b;color:#fff;box-shadow:0 6px 18px rgba(224,104,75,.35)}
+.card{--ac:#888;--bg:#fff;--lb:#eee;--lt:#555;border:2px solid transparent}
+.card .tx{background:var(--bg);position:relative}
+.card .tx::before{content:"";display:block;width:38px;height:4px;border-radius:4px;background:var(--ac);margin-bottom:10px}
+.card h3{color:var(--lt)}
+.card .tag{background:var(--lb);color:var(--lt);font-weight:700}
+.card:hover{border-color:var(--ac)}
+.th-home{--ac:#3f9a94;--bg:#eef8f6;--lb:#d3eeea;--lt:#22625d}
+.th-work{--ac:#c0673a;--bg:#f8f1e6;--lb:#f3dcc6;--lt:#7d4020}
+.th-life{--ac:#d9a01f;--bg:#fdf4e2;--lb:#f9e2ae;--lt:#7a540c}
+.th-school{--ac:#3d8ccc;--bg:#eef6fc;--lb:#d4e8f8;--lt:#1f5a86}
+.th-school .tx::before{background:linear-gradient(90deg,#3d8ccc 60%,#f2d33c 60%)}
+.band{background:linear-gradient(180deg,#eef3e6,#f5efe2);border-top:1px solid #e1e6d3;border-bottom:1px solid #e1e6d3}
+.three div{border-top:5px solid var(--kc);box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.three em{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--kb);font-size:26px}
+.three b{color:var(--kt)}
+.k1{--kc:#e07a6a;--kb:#fbe1dc;--kt:#a2402f}
+.k2{--kc:#d9a52b;--kb:#fbecc4;--kt:#7f5a08}
+.k3{--kc:#4a8fc9;--kb:#dcebf8;--kt:#245f8f}
+@media(max-width:640px){.card{box-shadow:0 3px 14px rgba(60,40,20,.08)}.three div{box-shadow:0 3px 14px rgba(60,40,20,.07)}}
+.house{max-width:420px;margin:10px auto 14px;text-align:center}
+.roof{height:46px;background:#c4673f;clip-path:polygon(50% 0,100% 100%,0 100%);margin:0 -10px}
+.fl{border:2px solid #8a6238;padding:12px;background:#fff}
+.f2{background:#fbf1de;border-bottom:none}
+.f1{background:#e3efe4}
+.fn{font-size:11px;color:var(--ink2);text-align:left}
+.ft{font-family:"Kiwi Maru",serif;font-size:19px;font-weight:600}
+.fs{font-size:13px;line-height:1.6}
+.stairs{background:#f3ead8;border-left:2px solid #8a6238;border-right:2px solid #8a6238;font-size:12px;color:#8a6238;padding:5px;font-weight:700}
+.hx{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:6px 0}
+.hx span{background:#fff;border:1px solid #e2c99a;border-radius:99px;padding:3px 9px;font-size:12.5px}
+.hx.g span{border-color:#a9c9ae}
+.faq details{margin:6px 0}
+.faq summary{display:flex;gap:8px;align-items:center;line-height:1.5}
+.faq summary::before{content:""}
+.faq details>div{font-size:13.5px;line-height:1.8}
+.ilink{display:block;margin-top:8px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.tg{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:2px 7px;vertical-align:middle;white-space:nowrap}
+.t-hyp{background:var(--green)}
+.voice{font-family:"Kiwi Maru",serif;font-size:16px !important;color:#5a4a36;background:var(--paper2);border-radius:12px;padding:10px 14px}
+.moneymore{max-width:640px;margin:26px auto 0;text-align:left;background:#fff;border-radius:18px;padding:0 18px;border:1px solid #e1e6d3}
+.moneymore>summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none;text-align:center;color:#7f5a08}
+.moneymore>summary::after{content:" ＋"}
+.moneymore[open]>summary::after{content:" －"}
+.moneymore .in2{padding-bottom:18px}
+.faq details{background:#fbf8f1;border:1px solid #eee3cf;border-radius:12px;padding:0 12px}
+.faq summary{cursor:pointer;padding:10px 0;font-size:14px}
+.faq details>div{padding-bottom:12px}
+.t-calc{background:#b98a3a}.t-none{background:#9a8f80}
+.ilink{text-decoration:none;color:inherit}
+</style>
+</head>
+<body>
+
+<header><div class="wrap hd">
+  <a class="logo" href="#top">OUR <span>NEXT</span> WORLD</a>
+  <nav><a href="#future" class="hide-s">未来をのぞく</a><a href="#town">1万人の町</a><a href="#whatif">WHAT IF?</a></nav>
+</div></header>
+
+<div class="hero" id="top">
+  <img src="hero.jpg" alt="川にかかる橋の上から、緑の多い町を見渡す人の後ろ姿">
+  <div class="in">
+    <div class="eyebrow"><span>社会をおもしろくする計画</span></div>
+    <h1>未来って、<wbr>もっと<mark>楽しみ</mark>な<wbr>ものでも<wbr>いいんじゃない？</h1>
+    <p>人生に、もう少しワクワクがほしい人へ。<br>当たり前の社会を、いっしょに組み替えてみる。</p>
+    <div class="hchips"><span class="hc1">暮らし</span><span class="hc2">働き方</span><span class="hc3">人生</span><span class="hc4">学び</span></div>
+    <a class="cta hot" href="#future">のぞいてみる ↓</a>
+  </div>
+  <div class="scrollhint">scroll</div>
+</div>
+
+<section class="s" id="future"><div class="wrap">
+  <div class="num rv">01 — 未来をのぞく</div>
+  <h2 class="rv">こんな未来、<wbr>ちょっとのぞいてみない？</h2>
+  <p class="lead rv">今ある技術と、人の力で。こんな暮らしができたら？</p>
+  <div class="cards">
+    <button class="card rv th-home" data-c="time"><div class="ph"><img src="c_home.jpg" alt=""><span class="tag">暮らしと時間</span></div><div class="tx"><h3>時間に追われない暮らし</h3><p>アラームのない朝から始まる一日。</p></div></button>
+    <button class="card rv th-work" data-c="work"><div class="ph"><img src="c_work.jpg" alt=""><span class="tag">働き方</span></div><div class="tx"><h3>新しい働き方</h3><p>8時間働くのが、当たり前じゃなくなったら？</p></div></button>
+    <button class="card rv th-life" data-c="life"><div class="ph"><img src="c_life.jpg" alt=""><span class="tag">人間の可能性</span></div><div class="tx"><h3>もっと面白い人生</h3><p>一つの職業だけで、人生を終えなくてもいい。</p></div></button>
+    <button class="card rv th-school" data-c="school"><div class="ph"><img src="c_school.jpg" alt=""><span class="tag">学び</span></div><div class="tx"><h3>未来の学校</h3><p>生きることが楽しくなる学び方って？</p></div></button>
+  </div>
+  <div class="like rv">↓ こんな暮らし、いいな！ と思ったら</div>
+</div></section>
+
+<section class="s" id="town" style="padding-top:20px"><div class="wrap">
+  <div class="num rv">02 — 本当にできるか、確かめる</div>
+  <h2 class="rv">でも、<wbr>本当に実現できるの？</h2>
+  <p class="lead rv">それを確かめるために、架空の町をつくって検証しています。</p>
+  <div class="town rv">
+    <div class="img"><img src="town.jpg" alt="人口1万人の町の地図"></div>
+    <div class="tx">
+      <div class="num" style="color:#bfb6a6">人口1万人の町</div>
+      <h3>1万人の町を<wbr>つくってみる</h3>
+      <p>食べ物、水、電気、学び。暮らしを支える仕組みを、現実のデータで一つずつ検証中。</p>
+      <div class="stats">
+        <div class="st"><small>1万人分の米をつくる田んぼ</small><b>約102ha</b><i>試算</i></div>
+        <div class="st"><small>今日の、畑のお手伝い</small><b>約<span id="slots">–</span>枠</b><i>試算</i></div>
+      </div>
+      <a class="cta" href="town/index.html">町を探索する →</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="s core band"><div class="wrap">
+  <div class="num rv">03 — この計画が目指すこと</div>
+  <h2 class="rv">生きるために、<wbr>時間を使える社会。</h2>
+  <div class="three">
+    <div class="rv k1"><em>🍚</em><b>生活の土台は、みんなで</b><span>食べる・住む・水・電気。生きるために必要なものは、みんなで支える。</span></div>
+    <div class="rv k2"><em>🏆</em><b>お金の競争は、自由参加</b><span>稼ぎたい人は、今まで通り挑戦できる。参加しなくても生きられる。</span></div>
+    <div class="rv k3"><em>🔍</em><b>本当にできるか、検証</b><span>理想を語るだけでなく、1万人の町で数字を出して確かめる。</span></div>
+  </div>
+  <details class="moneymore rv"><summary>お金のこと、もう少しくわしく</summary><div class="in2">
+    <p style="font-size:14.5px">お金はなくしません。社会を<b>2階建て</b>で考えます。</p>
+    <div class="house">
+          <div class="roof"></div>
+          <div class="fl f2"><div class="fn">2階</div><div class="ft">お金を稼ぐ挑戦</div><div class="hx"><span>もっと稼ぎたい</span><span>ビジネスしたい</span><span>特別なものが欲しい</span><span>勝負したい</span></div><div class="fs">競争も頭脳戦も今と同じ。<b>参加は自由</b></div></div>
+          <div class="stairs">↑ 上がるかどうかは、自分で選べる</div>
+          <div class="fl f1"><div class="fn">1階</div><div class="ft">生活の土台</div><div class="hx g"><span>🍚 食べる</span><span>👕 着る</span><span>🏠 住む</span><span>💧 水</span><span>⚡ 電気</span><span>🏥 医療</span><span>📚 学び</span></div><div class="fs">生きるために必要なものは、<b>町のみんなでつくり支え合う</b></div></div>
+        </div>
+        
+    <p class="voice">「無理にお金の競争に参加しなくても生きられる社会。両方やってもいい。」</p>
+    <p style="font-weight:700;margin:14px 0 6px">よく聞かれる疑問</p>
+    <div class="faq">
+          <details><summary><span class="tg t-calc">試算あり</span>1階（生活の土台）は、誰がつくるの？</summary><div>町の人が、できる時間にみんなで分担する仕組みを考えています。食べ物は、1万人分の米と野菜に必要な作業時間を試算しました。<a class="ilink" href="town/index.html">📋 町の「今日の募集」を見る →</a></div></details>
+          <details><summary><span class="tg t-hyp">構想</span>お金の競争は、なくなるの？</summary><div>なくなりません。参加するかどうかを自分で選べるようにする、というのがこの町の考え方です。</div></details>
+          <details><summary><span class="tg t-none">これから</span>財源はどうするの？国債や借金は？</summary><div>まだ答えを出せていない、いちばん大きな宿題です。生活の土台のうち、どこまでをお金を使わずに回せるのかを町の検証で確かめながら、考えていきます。</div></details>
+          <details><summary><span class="tg t-none">これから</span>誰もやりたがらない仕事はどうするの？</summary><div>これから考えます。検証が進んだら、ここに追加します。</div></details>
+          <details><summary><span class="tg t-none">これから</span>今の農家さんや作り手の収入はどうなるの？</summary><div>今の社会からこの町の仕組みへ、どう移っていくのか。これから考えるテーマです。</div></details>
+        </div>
+      
+  </div></details>
+</div></section>
+
+<section class="s" id="whatif" style="padding-top:20px"><div class="wrap wi">
+  <img class="rv" src="c_whatif.jpg" alt="">
+  <div>
+    <div class="num rv">04 — 当たり前を問い直す</div>
+    <h2 class="rv">そもそも、<wbr>社会ってなんだろう？</h2>
+    <p class="rv" style="margin:0"><span class="wilogo">WHAT IF?</span>　お金、時間、仕事、人間の可能性。今までの常識を、ちょっと違う角度から。</p>
+    <div class="qs">
+      <button class="rv" data-c="earth">地球が良くなるって、どういうこと？<small>画像投稿</small></button>
+      <button class="rv" data-c="livetime">生きるための時間<small>画像投稿</small></button>
+      <button class="rv" data-c="8h">1時間ならできる。でも、8時間だったら？<small>画像投稿</small></button>
+    </div>
+  </div>
+</div></section>
+
+<div class="end"><div class="wrap">
+  <div class="num rv">05</div>
+  <h2 class="rv">あなたなら、<wbr>どんな世界をつくる？</h2>
+  <p class="rv">まだ完成していない社会。だからこそ、いっしょに考えたい。</p>
+  <div class="sns rv"><a href="#" aria-disabled="true">YouTube</a><a href="#" aria-disabled="true">Instagram</a><a href="#" aria-disabled="true">X</a><a href="#" aria-disabled="true">Threads</a></div>
+  <p style="font-size:12px;margin-top:10px">（SNSのリンクは準備中）</p>
+</div></div>
+<footer>© Our Next World ／ 「人口1万人の町」は架空の町のシミュレーションです</footer>
+
+<div class="sheet" id="sheet" hidden><div class="sh" role="dialog" aria-modal="true"><button class="x" id="sx" aria-label="閉じる">✕</button><div id="sc"></div></div></div>
+
+<script>
+const C={
+ time:["暮らしと時間","時間に追われない暮らし","目覚ましではなく、自然に目が覚める朝。生活の心配が減ったら、1日の使い方はどう変わるだろう？","関連する画像投稿「生きるための時間」"],
+ work:["働き方","新しい働き方","1時間ならできることも、毎日8時間だと続かない。仕事を人間に合わせて考えたら？","関連する画像投稿「1時間ならできる。でも、8時間だったら？」"],
+ life:["人間の可能性","もっと面白い人生","畑、お店、ものづくり、学び。いろんなことに触れられたら、人生はもっと面白くなるかもしれない。","関連する動画（WHAT IF?）"],
+ school:["学び","未来の学校","みんなに必要なことは、みんなで学ぶ。その先は、一人ひとりが自分の道を選ぶ。","関連する動画（学校シリーズ）"],
+ earth:["WHAT IF?","地球が良くなるって、どういうこと？","","画像投稿"],
+ livetime:["WHAT IF?","生きるための時間","","画像投稿"],
+ "8h":["WHAT IF?","1時間ならできる。でも、8時間だったら？","","画像投稿"]
+};
+const sheet=document.getElementById("sheet"),sc=document.getElementById("sc");
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{
+  const [k,t,d,rel]=C[b.dataset.c];
+  sc.innerHTML=`<div class="num">${k}</div><h3>${t}</h3>${d?`<p>${d}</p>`:""}<div class="soon">📷 ${rel}：近日、ここで読めるようになります（試作）</div>`;
+  sheet.hidden=false;
+});
+const close=()=>sheet.hidden=true;
+document.getElementById("sx").onclick=close;
+sheet.onclick=e=>{if(e.target===sheet)close()};
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+
+// 今日の募集（動画#03の月別試算：野菜の作業時間 ÷ 日数 ÷ 2時間）
+const VEG=[2150,625,1309,3320,4313,7629,6192,8840,7026,6306,5094,2701];
+const d=new Date(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+document.getElementById("slots").textContent=Math.ceil(VEG[d.getMonth()]/days/2);
+
+// スクロールでふわっと表示
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+<script data-goatcounter="https://ournextworld.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
