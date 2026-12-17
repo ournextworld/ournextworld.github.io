@@ -131,6 +131,44 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
 .nexts button{border:0;border-radius:14px;padding:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-align:left;background:var(--bg);color:var(--lt);border-left:5px solid var(--ac)}
 .qs button small.vd{color:#c8553d;font-weight:700}
 
+/* この計画のこと */
+#about{padding:64px 0 40px}
+.why3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.why3{grid-template-columns:1fr}}
+.w3{background:#fff;border-radius:20px;padding:20px 20px 18px;border-top:6px solid var(--ac);box-shadow:0 1px 0 var(--line)}
+.w3 .k{font-size:11.5px;letter-spacing:.14em;font-weight:700;color:var(--ac)}
+.w3 h3{font-family:"Kiwi Maru",serif;font-weight:500;font-size:19px;line-height:1.55;margin:6px 0 8px;line-break:strict}
+.w3 p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.75}
+.w-why{--ac:#c8553d}.w-what{--ac:#4f8468}.w-how{--ac:#3f6f8f}
+.more{margin-top:16px;background:#fff;border-radius:20px;box-shadow:0 1px 0 var(--line)}
+.more>summary{list-style:none;cursor:pointer;text-align:center;padding:14px;font-weight:700;color:var(--ink)}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:" ▼";font-size:11px;color:var(--ink2)}
+.more[open]>summary::after{content:" ▲"}
+.mbody{padding:4px 22px 26px}
+.mbody h4{font-size:12px;letter-spacing:.14em;color:var(--ac);margin:26px 0 4px}
+.mbody .big{font-family:"Kiwi Maru",serif;font-size:clamp(18px,3.6vw,22px);line-height:1.6;margin:0 0 10px;line-break:strict}
+.mbody p{margin:0 0 6px;font-size:15px;line-height:1.9}
+.cyc{position:relative;max-width:420px;aspect-ratio:1;margin:18px auto 8px}
+.cyc svg{position:absolute;inset:0;width:100%;height:100%}
+.cyc .nd{position:absolute;transform:translate(-50%,-50%);width:48%;text-align:center;font-weight:700;font-size:clamp(12px,2.9vw,14.5px);line-height:1.45;border-radius:16px;padding:10px 8px}
+.cyc .g{background:#e3efe8;color:#2f5a44}.cyc .y{background:#f3ebdd;color:#5e4a2c}
+.cyc .ct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-size:13px;color:var(--ink2);line-height:1.5}
+.cyc .ct b{display:block;font-family:"Kiwi Maru",serif;font-weight:500;font-size:clamp(17px,3.8vw,22px);color:var(--ink)}
+.steps4{list-style:none;padding:0;margin:14px 0 0;counter-reset:s}
+.steps4 li{position:relative;padding:0 0 16px 44px;font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.steps4 li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#3f6f8f;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps4 li:not(:last-child)::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:#cfdde7}
+.steps4 b{display:block;color:var(--ink);font-size:15.5px}
+.steps4 small{display:block;font-size:11.5px;margin-top:2px}
+.tolink{display:inline-block;margin-top:6px;font-weight:700;color:#2f5a44}
+.maker{display:flex;align-items:center;gap:18px;margin-top:22px;background:var(--paper2);border-radius:20px;padding:14px 20px 14px 10px}
+.maker img{width:128px;height:auto;flex:none}
+.maker .mk{font-size:11.5px;letter-spacing:.14em;color:var(--ink2)}
+.maker b{display:block;font-family:"Kiwi Maru",serif;font-weight:500;font-size:20px;margin:2px 0}
+.maker p{margin:0;font-size:14px;color:var(--ink2);line-height:1.7}
+@media(max-width:480px){.maker img{width:104px}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .rv.on{opacity:1;transform:none}
@@ -200,7 +238,7 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
 
 <header><div class="wrap hd">
   <a class="logo" href="#top">OUR <span>NEXT</span> WORLD</a>
-  <nav><a href="#future" class="hide-s">未来をのぞく</a><a href="#town">1万人の町</a><a href="#whatif">WHAT IF?</a></nav>
+  <nav><a href="#about">この計画のこと</a><a href="#future" class="hide-s">未来をのぞく</a><a href="#town">1万人の町</a><a href="#whatif" class="hide-s">WHAT IF?</a></nav>
 </div></header>
 
 <div class="hero" id="top">
@@ -221,6 +259,57 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
     <span class="stx"><small>この計画のはじまり</small><b>「いつか、ゆっくり暮らしたい」<wbr>そのいつかって、いつ？</b><em>動画を見る →</em></span>
   </button>
 </div></div>
+
+<section class="s" id="about"><div class="wrap">
+  <div class="num rv">この計画のこと</div>
+  <h2 class="rv">なぜ、何を、<wbr>どうやって。</h2>
+  <div class="why3">
+    <div class="w3 w-why rv"><div class="k">WHY｜なぜ変えたいのか</div><h3>なぜ、生きるためにお金を稼ぎ続けなければならないんだろう？</h3><p>生きることを考えていたら、社会の仕組みそのものに疑問を持ちました。</p></div>
+    <div class="w3 w-what rv"><div class="k">WHAT｜どんな社会をつくりたいのか</div><h3>社会が人を豊かにし、<wbr>人が社会を豊かにする。</h3><p>暮らしの土台はみんなと技術で支え、生まれた時間は一人ひとりが自由に使う。</p></div>
+    <div class="w3 w-how rv"><div class="k">HOW｜どうやって実現するのか</div><h3>社会も、目指すカタチがあれば変えていける。</h3><p>1万人の町で設計図をつくり、みんなで磨いて、実際の社会の仕組みへ。</p></div>
+  </div>
+  <details class="more rv" id="aboutMore"><summary>くわしく読む</summary><div class="mbody">
+    <h4 style="--ac:#c8553d">WHY｜なぜ変えたいのか</h4>
+    <p class="big">なぜ、生きるためにお金を稼ぎ続けなければならないんだろう？</p>
+    <p>家があって、水が出て、食べ物があれば、生きていける。</p>
+    <p>でも、今の社会では、それらを確保できたとしても、お金を稼ぎ続けなければ安心して暮らすことができない。</p>
+    <p>人間も、動物も、自然も、もっと心地よく存在できる社会をつくれないだろうか。</p>
+    <p>そんな疑問から、社会の仕組みを一から考え始めました。</p>
+
+    <h4 style="--ac:#4f8468">WHAT｜どんな社会をつくりたいのか</h4>
+    <p class="big">社会が人を豊かにし、人が社会を豊かにする。</p>
+    <p>暮らしの土台は、みんなの力と技術で支える。</p>
+    <p>そこで生まれた時間は、一人ひとりが自由に使う。</p>
+    <p>経験や出会いを通じて人間の可能性が広がり、その力で社会がさらに豊かになる。</p>
+    <p>そんな循環のある社会をつくりたい。</p>
+    <div class="cyc" role="img" aria-label="暮らしの土台を支える→自由な時間が生まれる→人間の可能性が広がる→新しい発想や技術が生まれる→また土台を支える、という循環">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#86a98f"/></marker></defs>
+      <g fill="none" stroke="#86a98f" stroke-width="1.6" marker-end="url(#ah)">
+        <path d="M63 13 A38 38 0 0 1 86 36"/><path d="M87 63 A38 38 0 0 1 64 86"/><path d="M37 87 A38 38 0 0 1 14 64"/><path d="M13 37 A38 38 0 0 1 36 14"/></g></svg>
+      <div class="nd g" style="left:50%;top:12%">暮らしの土台を、<br>みんなと技術で支える</div>
+      <div class="nd y" style="left:86%;top:50%;width:30%">自由な時間が<br>生まれる</div>
+      <div class="nd g" style="left:50%;top:88%">人間の可能性が<br>広がる</div>
+      <div class="nd y" style="left:14%;top:50%;width:30%">新しい発想や<br>技術が生まれる</div>
+      <div class="ct">人と社会が<b>ともに豊かに</b></div>
+    </div>
+    <p>人間だけではなく、自然や動物との関係も大切にする。こうした社会が本当に成り立つのかを、人口1万人の町で検証しています。</p>
+    <a class="tolink" href="town.html">1万人の町を見る →</a>
+
+    <h4 style="--ac:#3f6f8f">HOW｜どうやって実現するのか</h4>
+    <p class="big">社会も、目指すカタチがあれば変えていける。</p>
+    <p>SF映画で描かれた未来が、本当にできていくのは、「こういうものをつくりたい」というゴールがあるから。社会も同じではないだろうか。</p>
+    <p>どんな社会にしたいのか。今ある技術で何ができるのか。何が足りなくて、何を変える必要があるのか。</p>
+    <p>一つひとつ具体的に考え、さまざまな人と知恵を持ち寄りながら、実現への道筋をつくっていく。</p>
+    <p>理想を描くだけで終わらせず、実際に日本の社会を変えていきたい。</p>
+    <ol class="steps4">
+      <li><b>社会のカタチを考える</b>人口1万人の町をモデルに、具体的な社会の仕組みを設計・検証する。</li>
+      <li><b>みんなでより良くする</b>さまざまな分野の人の知識や経験、アイデアを持ち寄る。</li>
+      <li><b>5,000万人以上に届ける</b>選挙権を持つ人は、約1億人。その半分をこえる5,000万人以上に、社会には別の可能性があることを届けて、社会の未来に興味を持ってもらう。<small>2026年2月の衆院選の有権者数：約1億321万人</small></li>
+      <li><b>実際の社会を変える</b>政治や制度の変革を通じて、構想の実現を目指す。</li>
+    </ol>
+  </div></details>
+  <div class="maker rv"><img src="kaho.webp" alt="考えごとをするかほと、トイプードルのわらび" loading="lazy"><div><div class="mk">つくっている人</div><b>かほ</b><p>生きることを考えていたら、社会の仕組みを一から考えることになった人。相棒は、トイプードルのわらび。</p></div></div>
+</div></section>
 
 <section class="s" id="future"><div class="wrap">
   <div class="num rv">01 — 未来をのぞく</div>
@@ -345,6 +434,7 @@ const close=()=>{sheet.hidden=true;sc.innerHTML=""};
 document.getElementById("sx").onclick=close;
 sheet.onclick=e=>{if(e.target===sheet)close()};
 addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+document.getElementById("aboutMore").addEventListener("toggle",e=>{if(e.target.open)gcEvent("about-more","この計画のこと：くわしく読む")});
 document.querySelectorAll('a[href="town.html"]').forEach(l=>l.addEventListener("click",()=>gcEvent("go-town","町のページへ進んだ")));
 
 // 今日の募集（動画#03の月別試算：野菜の作業時間 ÷ 日数 ÷ 2時間）
