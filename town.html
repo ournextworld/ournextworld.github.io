@@ -3,10 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人口1万人の町 — Our Next World</title>
-<meta name="description" content="生きるために、時間を使える社会は成り立つ？ 架空の「人口1万人の町」を、現実のデータで検証中。地図をクリックして探索できます。">
-<meta property="og:title" content="人口1万人の町 — Our Next World">
-<meta property="og:description" content="生きるために、時間を使える社会は成り立つ？ 架空の「人口1万人の町」を、現実のデータで検証中。地図をクリックして探索できます。">
+<title>1万人の町 — Our Next World</title>
+<meta name="description" content="人口1万人の架空の町をつくって、食べ物・水・電気・学びの仕組みが本当に成り立つかを、現実のデータで検証中。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -324,6 +322,31 @@ header{background:rgba(247,241,230,.95)}
 .lead2{color:var(--ink)}
 @media(max-width:820px){.brandwrap{gap:8px}.brand{font-size:12.5px;letter-spacing:.1em}.pgname{font-size:14px}.build{font-size:11.5px;top:8px;left:8px}}
 #introBtn,#intro,#icardWrap{display:none!important}
+
+.paper .pt.s{font-size:14px;margin-top:0;line-height:1.5}.paper .pt.s b{color:#b0452f;font-size:17px}
+.b-case{background:#2f7f8a}.b-asm{background:#9a6fb0}
+.t-case{background:#2f7f8a}.t-asm{background:#9a6fb0}.t-stat{background:var(--blue)}
+.hbar.w{grid-template-columns:118px 1fr auto}
+.hbar.w .hl{font-size:12.5px;line-height:1.35}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12.5px}
+.flow span{background:#e8f5f4;border:1px solid #a9d6d1;border-radius:10px;padding:5px 8px}
+.flow em{font-style:normal;color:#3f9a94;font-weight:700}
+.wsplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px}
+.wsplit div{border-radius:12px;padding:10px 12px;line-height:1.6}
+.wsplit b{display:block;font-size:13px;margin-bottom:2px}
+.wsplit .m{background:#e8f5f4;border:1px solid #a9d6d1}.wsplit .h{background:#fdf0e6;border:1px solid #efc6a5}
+.wv{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;text-align:center;font-size:12.5px;margin:6px 0}
+.wv div{border-radius:12px;padding:10px 6px;line-height:1.45}
+.wv b{display:block;font-size:22px;font-family:"Kiwi Maru",serif;font-weight:500}
+.wv .o{background:#f1ece3;color:#6c604f}.wv .n{background:#e8f5f4;border:2px solid #3f9a94}
+.wv em{font-style:normal;color:#3f9a94;font-weight:700;font-size:18px}
+.wtype{display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:start;background:#fffaf1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:5px 0;font-size:12.5px;line-height:1.55}
+.wtype .k{background:#3f9a94;color:#fff;border-radius:7px;text-align:center;font-weight:700;padding:2px 0}
+.wtype b{font-size:13.5px}
+.btot{background:#fffaf1;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:6px 0}
+.btot div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.btot div:last-child{border-bottom:0;font-weight:700}
+.btot .new{color:#2f7f8a;font-weight:700}
 .hotbtn{background:#e0684b!important;color:#fff!important;border-color:#e0684b!important}
 .hotbtn .ic{stroke:#fff}
 </style>
@@ -331,7 +354,7 @@ header{background:rgba(247,241,230,.95)}
 <body>
 <div class="app">
   <header>
-    <div class="brandwrap"><a class="brand" href="index.html">OUR <span>NEXT</span> WORLD</a><span class="pgname">1万人の町 <small>Ver.0.7</small></span></div>
+    <div class="brandwrap"><a class="brand" href="index.html">OUR <span>NEXT</span> WORLD</a><span class="pgname">1万人の町 <small>Ver.0.8</small></span></div>
     <div class="status" id="status"></div>
     <div class="tools">
       <button class="btn intro-btn" id="introBtn" aria-label="はじめに"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2V5z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2V5z"/></svg>はじめに</button>
@@ -539,7 +562,7 @@ header{background:rgba(247,241,230,.95)}
 /* ===== データ部分 =====
    動画が増えたら、ここ（本番では施設ごとのファイル）に追記するだけでマップに反映される想定。
    label: stat=統計 / calc=試算 / hyp=仮説 / none=未算出・検証中 / set=設定 */
-const LABELS={stat:["統計","b-stat"],calc:["試算","b-calc"],hyp:["仮説","b-hyp"],none:["未検証","b-none"],set:["設定","b-set"]};
+const LABELS={stat:["統計","b-stat"],case:["実例","b-case"],calc:["試算","b-calc"],asm:["仮定","b-asm"],hyp:["仮説","b-hyp"],none:["未検証","b-none"],set:["設定","b-set"]};
 
 /* 農作業の月別時間（#03 計算メモより・試算）。野菜＝町の人の募集枠、米＝担当者 */
 const WORK={
@@ -550,9 +573,11 @@ const SLOT_H=2;
 const dim=(y,m)=>new Date(y,m+1,0).getDate();
 function slotsFor(m,y){return Math.ceil(WORK.veg[m]/dim(y,m)/SLOT_H)}
 const TODAY=new Date();
+const WATER_SLOTS=7; // 町#04 水道：1年の平均 約6.7枠（試算）
 const TOWN_STATUS=[
   {k:"人口",v:"10,000人",label:"set"},
-  {k:"今日の募集",v:`約${slotsFor(TODAY.getMonth(),TODAY.getFullYear())}枠`,label:"calc",to:"board"},
+  {k:"今日の募集",v:`約${slotsFor(TODAY.getMonth(),TODAY.getFullYear())+WATER_SLOTS}枠`,label:"calc",to:"board"},
+  {k:"水道を支える人",v:"1日 約7人",label:"calc",to:"dam"},
   {k:"食料自給率",v:null,label:"none",to:"farm"},
   {k:"電力自給率",v:null,label:"none",to:"power"},
   {k:"必要労働時間",v:null,label:"none",to:"farm"},
@@ -622,7 +647,44 @@ const PLACES=[
   links:["dam","school","farm","house"],
   video:"電力編（制作予定）",
   log:[{d:"2026/11/17",ver:"Ver.0.1",txt:"電力エリアを「検証予定」として追加"}]},
- {id:"dam",em:"💧",name:"水源・ダム",x:43,y:16,status:"soon",vids:["t05"],links:["power","farm"]},
+ {id:"dam",em:"💧",name:"水道エリア",x:43,y:16,status:"open",
+  kicker:"水源・浄水場・配水池・下水処理場",
+  lead:"1万人が毎日使う水道。地図には、ダムの下の浄水場、丘の上の配水池、港のそばの下水処理場が建ちました。そのために、何人の人が必要なんだろう？ 機械に任せられる所は任せて、人の手が必要な仕事を数えました。",
+  role:["川・ダムの水をきれいにして、1日 約3,200㎥（学校のプール約8杯分）を町じゅうに届ける","使った水を下水処理場できれいにして、川へ戻す","水の状態は機械が24時間チェック。人は、毎日の確認・点検・修理・異常のときの対応をする","水道メーターは、月1回、住民が自分で写真を撮って送る（町の決定）"],
+  nums:[
+    {k:"1日に使う水",v:"約3,200㎥",label:"calc",note:"生活用水 148億㎥/年（2019年）を人口で割り、1万人分にした"},
+    {k:"世帯数",v:"約4,500世帯",label:"calc",note:"1万人 ÷ 全国の1世帯 約2.2人（暫定）"},
+    {k:"施設",v:"浄水場1・配水池3・下水処理場1",label:"asm",note:"この町の設計"},
+    {k:"管の長さ",v:"水道 約60km・下水 約54km",label:"calc",note:""},
+    {k:"24時間見張る場合",v:"毎日12枠",label:"calc",note:"1名×24時間 ÷ 2時間（今の日本の多くの浄水場と同じ形）"},
+    {k:"この町の毎日の確認",v:"30分",label:"asm",note:"機械で24時間自動監視＋人の確認。南会津町の「警報が来たら現場へ」の形を元にした町の設計"},
+    {k:"水道を支える人",v:"1日 約7人",label:"calc",note:"年 約4,884時間 ÷ 365日 ÷ 2時間。1年の平均・仮定を含む。管の入れ替えを除くと約4人"},
+    {k:"夜・休日の当番",v:"毎日1名",label:"asm",note:"家で待機（年 約8,030時間）。作業時間とは別に数えている"},
+    {k:"スマートメーター（4,500世帯）",v:"約1億2,000万円",label:"calc",note:"本体＋設置。普通のメーターは約3,200万円（約4倍）。日本水道協会の試算（2025年）。システム費用は入っていない。通信費は別に毎年 約630万円"},
+    {k:"40年をこえた水道管（全国）",v:"約25.3%",label:"stat",note:"2023年度末。40年で使えなくなるわけではない（管の種類によって40〜100年で替える設定がある）"},
+    {k:"20年後（今の取り替えペース）",v:"約71%",label:"stat",note:"2023年度末を基準にした国総研の推計"}
+  ],
+  how:"仕事を「毎日」「定期」「臨時」「長い目で見た入れ替え」に分けて、1年に必要な時間（人時）を積み上げました。回数は実際の自治体の仕様書などの実例から、人数と時間の多くはこの町の仮定です。合計 約4,884時間 ÷ 365日 ＝ 1日 約13.4時間。1人2時間ずつなら 約6.7人 ＝ <b>1日 約7人</b>。1年の平均なので、工事や大雨の日は多く、何もない日は少なくなります。",
+  issues:["法律の「毎日の水質検査」を、自動の水質計でどこまで代えてよいか（県の水道の担当に聞く）","川の水・急速ろ過で、夜も人がいない浄水場の実例（南会津町の浄水場ごとの浄水方法）","夜の警報・出動の回数と1回の時間、急速ろ過を夜に人なしで動かすときの安全の条件","管の入れ替え1班の人数、下水のつまりの件数、水道本管の漏水の件数","スマートメーター本体 23,700円が何年の値段か／世帯数（約4,500）は暫定","まだ数えていない仕事：草刈り、設備の清掃・診断、電気の点検、マンホールポンプ、下水管の掃除、機械の故障の出動、下水のつまり、下水管と機械の入れ替え、学校・店のメーター など"],
+  sources:[
+    ["南会津町「ICTクラウドシステム 遠隔監視・管理導入と効果」","https://www.mlit.go.jp/common/830005589.pdf"],
+    ["神奈川県企業庁「箱根地区水道事業包括委託の手引き」（令和6年3月）",""],
+    ["水道維持管理指針2006（抜粋版）浄水場の自動化・無人化","https://www.mlit.go.jp/common/830003652.pdf"],
+    ["厚生労働省「実使用年数に基づく更新基準の設定例」","https://www.mhlw.go.jp/file/06-Seisakujouhou-10900000-Kenkoukyoku/kousinkijyun_2.pdf"],
+    ["日本水道協会「スマート水道メーターの普及に向けた課題と要望」（2025年2月7日）","https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2501_04startup/250207/startup01_01.pdf"],
+    ["国土交通白書2025 コラム「住民の協力による水道検針（足利市）」","https://www.mlit.go.jp/hakusyo/mlit/r06/hakusho/r07/html/n1213c11.html"],
+    ["国交省 水道情報活用システム導入支援事業（足利市上下水道部）","https://www.mlit.go.jp/mizukokudo/watersupply/content/04_R7asikaga.pdf"],
+    ["神奈川県営水道事業審議会 資料3「水道スマートメーターについて」","https://www.pref.kanagawa.jp/documents/132721/14th_data3.pdf"],
+    ["国交省 IoT活用推進モデル事業（横須賀市 遠隔浄水場水質管理）","https://www.mlit.go.jp/mizukokudo/watersupply/content/001992479.pdf"],
+    ["国土技術政策総合研究所（国総研）水道管の経年化の調査",""],
+    ["そのほか、只見町・紫波町・糸魚川市・十和田市・浜松市の業務仕様書など",""]
+  ],
+  question:"100年先も、無理なく維持できる水道って、どんな仕組みだろう？ 水道管の素材や埋め方など、知識・アイデア募集中！",
+  links:["farm","board","power","waste"],
+  video:"",vids:["t05"],
+  log:[
+    {d:"2026/12/17",ver:"Ver.0.8",txt:"水道エリアを公開：水道を支える人 1日 約7人（試算）、仕事の内訳、機械に任せる仕事と人の仕事、水道メーターの決定、まだ分かっていないことと出典を掲載"}
+  ]},
  {id:"board",em:"📋",name:"今日の募集",x:59,y:52,status:"board"},
  {id:"forest",em:"🌲",name:"森林・木材",x:10,y:52,status:"soon"},
  {id:"public",em:"🏛️",name:"広場・市場",x:47,y:58,status:"soon",links:["school"]},
@@ -632,11 +694,10 @@ const PLACES=[
  {id:"port",em:"⚓",name:"港・漁業",x:91,y:91,status:"soon"},
  {id:"lotA",em:"🏗️",name:"住宅の予定地",x:22,y:69,status:"lot",plan:"住宅編の検証が進んだら、ここに家やマンションが建ちます。1万人が暮らす町は、検証とともに少しずつ育っていきます。",links:["house"]},
  {id:"lotB",em:"🪧",name:"これから考える場所",x:45,y:83,status:"lot",plan:"何をつくるかは、まだ決まっていません。これから一緒に考えていく余白です。"},
- {id:"jousui",em:"🚰",name:"浄水場",status:"lot",nomap:true,vids:["t05"],plan:"ダムから来た水をきれいにして、町じゅうに届ける施設。水道編で検証中です。"},
  {id:"mill",em:"🍚",name:"精米所・倉庫",status:"lot",nomap:true,plan:"とれた米を精米し、1年分を保存しておく施設。102haの田んぼの米が食卓に届くまでには、この「保存して届ける」段階が欠かせません。"},
  {id:"compost",em:"🍂",name:"堆肥場",status:"lot",nomap:true,plan:"生ごみや落ち葉、稲わらを堆肥にして畑に戻す場所。ごみ処理と農業をつなぐ「循環」の要になります。",links:["farm"]},
  {id:"care",em:"🧸",name:"保育・高齢者ケア",status:"lot",nomap:true,plan:"保育施設と高齢者ケア施設。どんな形にするかは今後検討します。"},
- {id:"waste",em:"♻️",name:"ごみ・下水処理",status:"lot",nomap:true,plan:"ごみと下水を処理する施設。水道編で検証を進めています。"},
+ {id:"waste",em:"♻️",name:"ごみ処理",status:"lot",nomap:true,plan:"ごみを処理する施設。下水の処理は💧水道エリアで検証しました。ごみはこれから考えます。",links:["dam","compost"]},
 ];
 
 /* ===== ここから下は表示の仕組み ===== */
@@ -644,7 +705,7 @@ const $=s=>document.querySelector(s);
 const byId=Object.fromEntries(PLACES.map(p=>[p.id,p]));
 const badge=l=>`<span class="badge ${LABELS[l][1]}">${LABELS[l][0]}</span>`;
 const AREA_COL={farm:"#c0673a",school:"#3d8ccc",power:"#d9a01f",board:"#e0684b",dam:"#3f9a94",house:"#7a8f5a",hosp:"#c75b6b",public:"#8a6bb0"};
-const AREA_BG={farm:"#f8f1e6",school:"#eef6fc",power:"#fdf4e2"};
+const AREA_BG={farm:"#f8f1e6",school:"#eef6fc",power:"#fdf4e2",dam:"#e8f5f4"};
 const SUFFIX={open:"",soon:"（準備中）",lot:"（予定地）",board:""};
 const isMobile=()=>matchMedia("(max-width:820px)").matches;
 
@@ -680,6 +741,40 @@ function show(html){vStopAll();$("#pi").innerHTML=html;$("#panel").scrollTop=0;$
 /* ===== ぱっと見で分かる図（施設パネル用） ===== */
 
 const VIZ={
+dam:`
+ <div class="stats">
+  <div class="stat2"><div class="si">💧</div><div class="sl">町で1日に使う水</div><div class="sv">約<b>3,200</b>㎥</div><div class="ss">学校のプール約8杯分</div><span class="tg t-calc">試算</span></div>
+  <div class="stat2"><div class="si">👥</div><div class="sl">水道を支える人</div><div class="sv">1日 約<b>7</b>人</div><div class="ss">1人2時間・1年の平均</div><span class="tg t-calc">試算</span></div>
+ </div>
+ <div class="vt">水の流れ</div>
+ <div class="flow"><span>⛰️ 川・ダム</span><em>→</em><span>浄水場</span><em>→</em><span>配水池</span><em>→</em><span>🏠 家</span><em>→</em><span>下水処理場</span><em>→</em><span>川へ</span></div>
+ <div class="vt">今の日本の水道は、町によって全然ちがう <span class="tg t-case">実例</span></div>
+ <div class="wsplit"><div class="h"><b>箱根町</b>集中監視室に、いつも2人以上</div><div class="m"><b>南会津町</b>無人の浄水場を遠くから監視。警報が来たら現場へ</div></div>
+ <div class="vnote">水源・浄水方法・規模がちがうので、単純には比べられません</div>
+ <div class="vt">機械に任せる仕事・人がやる仕事</div>
+ <div class="wsplit"><div class="m"><b>🤖 機械でできる</b>水や薬の量の調整<br>ろ過池の洗浄<br>記録<br>異常の通知</div><div class="h"><b>✋ 人の手が必要</b>薬の補充<br>点検・清掃<br>計器の校正<br>くわしい水質検査<br>修理</div></div>
+ <div class="vt">毎日の見張り、どうする？</div>
+ <div class="wv"><div class="o">24時間見張ると<b>毎日12枠</b><span class="tg t-calc">試算</span></div><em>→</em><div class="n">この町は<b>毎日30分</b>機械が24時間チェック<br>異常があれば当番へ<br><span class="tg t-asm">町の設計</span></div></div>
+ <div class="vt">3種類の募集（1枠＝1人×2時間）</div>
+ <div class="wtype"><span class="k">毎日</span><span><b>運転状況の確認 30分</b></span></div>
+ <div class="wtype"><span class="k">定期</span><span><b>平均 約5枠</b><br>浄水場の巡回・点検・水質検査の水くみ・薬の補充・メーター交換・管の入れ替え など</span></div>
+ <div class="wtype"><span class="k">臨時</span><span><b>平均 約1枠</b><br>漏水の修理・大雨のとき浄水場に詰める など</span></div>
+ <div class="vt">1年の作業時間（合計 約4,884時間）</div>
+ <div class="hbar w"><span class="hl">毎日の確認</span><span class="hb"><i style="width:7.6%;background:#3f9a94"></i></span><span class="hv">約183時間</span></div>
+ <div class="hbar w"><span class="hl">点検・検査・修理など</span><span class="hb"><i style="width:100%;background:#3f9a94"></i></span><span class="hv">約2,420時間</span></div>
+ <div class="hbar w"><span class="hl">水道メーターの交換</span><span class="hb"><i style="width:11.6%;background:#3f9a94"></i></span><span class="hv">約281時間</span></div>
+ <div class="hbar w"><span class="hl">水道管の入れ替え</span><span class="hb"><i style="width:82.6%;background:#8fbfba"></i></span><span class="hv">約2,000時間</span></div>
+ <div class="vnote">管の入れ替えは、約60kmを60年で一回りさせる計算（仮定が多い）。これを除くと1日 約4人</div>
+ <div class="vt">水道メーター：便利さに、いくらかける？</div>
+ <div class="hbar w"><span class="hl">スマートメーター</span><span class="hb"><i style="width:100%;background:#c0673a"></i></span><span class="hv">約1億2,000万円</span></div>
+ <div class="hbar w"><span class="hl">普通のメーター</span><span class="hb"><i style="width:26%;background:#b9a68a"></i></span><span class="hv">約3,200万円</span></div>
+ <div class="vnote">4,500世帯の本体＋設置（日本水道協会の試算・2025年）。システム費用は入っていない</div>
+ <div class="ba"><span class="b0">スマートメーターで自動で測る</span><em>→</em><span class="b1x">月1回、自分で写真を撮って送る</span></div>
+ <div class="vnote">町の決定。栃木県足利市で、もう始まっている方法 <span class="tg t-case">実例</span></div>
+ <div class="vt">でも、この水道はずっと使えるわけじゃない <span class="tg t-stat">統計</span></div>
+ <div class="hbar w"><span class="hl">40年をこえた管<br>（2023年度末）</span><span class="hb"><i style="width:25.3%;background:#8a8f99"></i></span><span class="hv">約4分の1</span></div>
+ <div class="hbar w"><span class="hl">20年後<br>（今のペース）</span><span class="hb"><i style="width:71%;background:#c75b6b"></i></span><span class="hv">約7割</span></div>
+ <div class="vnote">全国の水道管。国総研の調査と推計。40年で使えなくなるわけではない</div>`,
 farm:`
  <div class="stats">
   <div class="stat2"><div class="si">🍚</div><div class="sl">米（田んぼ）</div><div class="sv">約<b>102</b>ha</div><div class="ss">約1km四方の広さ</div><span class="tg t-calc">試算</span></div>
@@ -716,7 +811,7 @@ power:`
  <div class="pstep"><span class="n">2</span><b>町でつくれる電気の量を調べる</b><span class="tg t-none">これから</span></div>
  <div class="pstep"><span class="n">3</span><b>足りる？ 足りない分はどうする？</b><span class="tg t-none">これから</span></div>`
 };
-const SHORT={farm:"1万人が1年間食べる米と野菜を、町の田畑で育てたら？",school:"みんなに必要なことは、みんなで学ぶ。その先は、一人ひとりが自分の道を選ぶ。",power:"町で使う電気を、町の中でどこまでつくれる？ これから検証します。"};
+const SHORT={dam:"1万人の水道を、何人で支えられる？ 機械に任せられる所は任せて、人の手が必要な仕事を数えました。",farm:"1万人が1年間食べる米と野菜を、町の田畑で育てたら？",school:"みんなに必要なことは、みんなで学ぶ。その先は、一人ひとりが自分の道を選ぶ。",power:"町で使う電気を、町の中でどこまでつくれる？ これから検証します。"};
 
 function openPlace(id){
   const p=byId[id];setActive(id);gcEvent("place-"+id,"施設："+p.name);
@@ -755,7 +850,7 @@ function openPlace(id){
    <details><summary>この施設の役割</summary><div><ul class="plain">${p.role.map(r=>`<li>${r}</li>`).join("")}</ul></div></details>
    <details><summary>どうやって計算している？</summary><div style="font-size:13.5px;line-height:1.8">${p.how}</div></details>
    <details><summary>まだ解けていない問題</summary><div><ul class="plain">${p.issues.map(r=>`<li>${r}</li>`).join("")}</ul></div></details>
-   ${p.sources?`<details><summary>参考資料・出典</summary><div><ul class="plain" style="font-size:12.5px">${p.sources.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join("")}</ul></div></details>`:""}
+   ${p.sources?`<details><summary>参考資料・出典</summary><div><ul class="plain" style="font-size:12.5px">${p.sources.map(x=>x[1]?`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`:`<li>${x[0]}</li>`).join("")}</ul></div></details>`:""}
    <details><summary>変更履歴</summary><div class="log">${log}</div></details>`);
   $("#pi").querySelectorAll("[data-go]").forEach(c=>c.onclick=()=>openPlace(c.dataset.go));
   scrollToSpot(p);
@@ -783,10 +878,14 @@ function showBoard(){
   show(`<div class="kicker">広場の掲示板</div><h2>📋 今日の募集</h2>
   <div class="boardimg"><img src="board.jpg" alt="町の掲示板">
     <div class="paper"><div class="pd">${m+1}月${d.getDate()}日（${w}）</div>
-      <div class="pt">畑のお手伝い</div><div class="pn">約<b>${n}</b>枠</div>
+      <div class="pt s">畑のお手伝い 約<b>${n}</b>枠</div><div class="pt s">水道 約<b>${WATER_SLOTS}</b>枠</div><div class="pn">合計 約<b>${n+WATER_SLOTS}</b>枠</div>
       <div class="ps">1枠＝2時間・できる人が、できる時間だけ</div>
       <span class="badge b-calc" style="position:static;display:inline-block;margin-top:6px">試算</span></div></div>
-  <h3>この数字の出し方</h3>
+  <p class="boardnote">水道は1年の平均（工事や大雨の日は多く、何もない日は少ない）。</p>
+  <h3>町の仕事の募集（1年の平均・1日あたり）</h3>
+  <div class="btot"><div><span>🍚 田んぼ（お米）</span><span>約18人</span></div><div><span>🥬 野菜の畑</span><span>約76人</span></div><div class="new"><span>💧 水道</span><span>約7人</span></div><div><span>合計</span><span>約100人</span></div></div>
+  <p class="boardnote">1人2時間ずつ。試算・仮定を含む。かぼちゃ・えだまめ、水道の当番の待機・草刈り・設備の清掃などは、まだ数えていません。</p>
+  <h3>この数字の出し方（畑）</h3>
   <div class="nums">
    <div class="num"><span class="k">今月の野菜の作業（1日あたり）</span>${badge("calc")}<span class="v">約${Math.round(vegDay)}時間</span><span class="note">${MON[m]}の野菜16品目の作業 ${WORK.veg[m].toLocaleString()}時間 ÷ ${days}日。÷ 2時間 ＝ 約${n}枠</span></div>
    <div class="num"><span class="k">稲作（担当者が受け持つ分）</span>${badge("calc")}<span class="v ${riceDay?"":"pending"}" style="${riceDay?"":"font-size:15px"}">${riceDay?`約${Math.round(riceDay)}時間/日`:"今月はなし"}</span><span class="note">機械の運転や専門の作業は担当者が受け持ち、募集枠には入れていません</span></div>
@@ -804,8 +903,8 @@ function showBoard(){
     <li>含まないもの：町の中で届ける作業、保存・保管、機械の整備、種や資材の調達、加工</li>
    </ul></div></details>
   <p class="boardnote">※ 町の住人は架空なので「何人が応募済みか」は表示していません。表示しているのは「必要な枠の数」の試算です。</p>
-  <h3>この募集の考え方を動画で</h3>${vRow("t03")}
-  <h3>つながっている分野</h3><div class="chips"><button class="chip" data-go="farm">🌾 農業エリア</button><button class="chip" data-go="compost">🍂 堆肥場（予定地）</button></div>
+  <h3>この募集の考え方を動画で</h3>${vRow("t03")}${vRow("t05")}
+  <h3>つながっている分野</h3><div class="chips"><button class="chip" data-go="farm">🌾 農業エリア</button><button class="chip" data-go="dam">💧 水道エリア</button><button class="chip" data-go="compost">🍂 堆肥場（予定地）</button></div>
   <h3></h3><div class="q">8月は1日約${all[7]}枠。町の人だけで、毎日これだけの手が集まると思いますか？</div>`);
   $("#pi").querySelectorAll("[data-go]").forEach(c=>c.onclick=()=>openPlace(c.dataset.go));
 }
@@ -845,7 +944,7 @@ function story(){
 function allLogs(){
   setActive(null);
   const SITE={em:"📖",name:"サイト全体"};
-  const siteLog=[{d:"2026/12/14",ver:"Ver.0.7",txt:"動画を追加。施設をタップするとその場所の動画が見られるように。「動画で見る」から、町づくりを最初から順番に見られる",p:SITE},{d:"2026/12/14",ver:"Ver.0.6",txt:"町の地図を、今の技術を活かした現代の町の絵に描き直し。サイト全体のデザインを新しいトップページにそろえた。町は検証が進むたびに建物が増えていく「建設中」の地図に",p:SITE},{d:"2026/12/10",ver:"Ver.0.5",txt:"トップの一言を「生きるために、時間を使える社会。」に。はじめにに3行の要約、お金の図に具体例を追加。施設一覧を公開状況で整理",p:SITE},{d:"2026/12/10",ver:"Ver.0.4",txt:"「はじめに」を追加：この町が目指すもの・今の社会との違い・お金の考え方・検証すること",p:SITE}];
+  const siteLog=[{d:"2026/12/17",ver:"Ver.0.8",txt:"水道エリアを公開。町の地図に浄水場・配水池・下水処理場が建った（検証で建物が増えた最初の回）。今日の募集に水道の枠を追加し、町の仕事の募集（1年の平均）を表示",p:SITE},{d:"2026/12/14",ver:"Ver.0.7",txt:"動画を追加。施設をタップするとその場所の動画が見られるように。「動画で見る」から、町づくりを最初から順番に見られる",p:SITE},{d:"2026/12/14",ver:"Ver.0.6",txt:"町の地図を、今の技術を活かした現代の町の絵に描き直し。サイト全体のデザインを新しいトップページにそろえた。町は検証が進むたびに建物が増えていく「建設中」の地図に",p:SITE},{d:"2026/12/10",ver:"Ver.0.5",txt:"トップの一言を「生きるために、時間を使える社会。」に。はじめにに3行の要約、お金の図に具体例を追加。施設一覧を公開状況で整理",p:SITE},{d:"2026/12/10",ver:"Ver.0.4",txt:"「はじめに」を追加：この町が目指すもの・今の社会との違い・お金の考え方・検証すること",p:SITE}];
   const all=siteLog.concat(PLACES.flatMap(p=>(p.log||[]).map(e=>({...e,p})))).sort((a,b)=>(a.sample?1:0)-(b.sample?1:0));
   show(`<div class="kicker">町の変化の記録</div><h2>🕘 更新履歴</h2>
   <p class="lead">どの部分を、いつ、なぜ変えたのか。町の変化はすべてここに残ります。</p>
