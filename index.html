@@ -393,7 +393,7 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
           <details><summary><span class="tg t-none">これから</span>誰もやりたがらない仕事はどうするの？</summary><div>これから考えます。検証が進んだら、ここに追加します。</div></details>
           <details><summary><span class="tg t-none">これから</span>今の農家さんや作り手の収入はどうなるの？</summary><div>今の社会からこの町の仕組みへ、どう移っていくのか。これから考えるテーマです。</div></details>
         </div>
-        <p data-form hidden style="font-size:13px;margin:10px 0 0">ほかにも疑問や反対意見があれば、ぜひ教えてください。答えが出たものから、ここに追加します。 <a class="ilink" data-form-link href="#" target="_blank" rel="noopener">疑問・反対意見を送る →</a></p>
+        <p data-form hidden style="font-size:13px;margin:10px 0 0">ほかにも疑問や反対意見があれば、ぜひ教えてください。答えが出たものから、ここに追加します。 <a class="ilink" data-form-link data-kind="疑問/反対意見" data-topic="町全体" href="#" target="_blank" rel="noopener">疑問・反対意見を送る →</a></p>
       
   </div></details>
 </div></section>
@@ -419,13 +419,14 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
   <div class="num rv">05</div>
   <h2 class="rv">あなたなら、<wbr>どんな世界をつくる？</h2>
   <p class="rv">まだ完成していない社会。だからこそ、いっしょに考えたい。</p>
-  <a class="formbtn rv" data-form data-form-link hidden href="#" target="_blank" rel="noopener">アイデアを送る ✏️</a>
+  <a class="formbtn rv" data-form data-form-link data-kind="アイデア" data-topic="町全体" hidden href="#" target="_blank" rel="noopener">アイデアを送る ✏️</a>
   <div class="sns rv"><a class="yt" href="https://www.youtube.com/@ournextworld_jp" target="_blank" rel="noopener">▶ YouTube で動画を見る</a></div>
 </div></div>
 <script>
 /* アイデア投稿フォームの URL（Googleフォーム）。入れると「アイデアを送る」などのボタンが出る */
-const FORM_URL="";
-if(FORM_URL)document.querySelectorAll("[data-form]").forEach(e=>{e.hidden=false;(e.matches("[data-form-link]")?[e]:e.querySelectorAll("[data-form-link]")).forEach(a=>a.href=FORM_URL)});
+const FORM_BASE="https://docs.google.com/forms/d/e/1FAIpQLSfNF_BBjJSeWDf8lqOK0UW_pvlk6qH5YcIFhJWGraVXUMdTiw/viewform";
+const formURL=(kind,topic)=>{const u=new URLSearchParams({usp:"pp_url"});if(kind)u.set("entry.1764590230",kind);if(topic)u.set("entry.1596093997",topic);return FORM_BASE+"?"+u};
+document.querySelectorAll("[data-form]").forEach(e=>{e.hidden=false;(e.matches("[data-form-link]")?[e]:e.querySelectorAll("[data-form-link]")).forEach(a=>a.href=formURL(a.dataset.kind,a.dataset.topic))});
 </script>
 <footer>© Our Next World ／ 「人口1万人の町」は架空の町のシミュレーションです</footer>
 

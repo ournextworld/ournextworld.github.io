@@ -374,8 +374,9 @@ $("#optPhoto").onchange = e=>{state.photo=e.target.checked;render()};
 $("#optVeg").onchange = e=>{state.vegx=e.target.checked;render()};
 drawPins(); render();
 /* アイデア投稿フォーム（Googleフォーム）の URL。入れると「考えを送る」が出る */
-const FORM_URL="";
-if(FORM_URL)document.querySelectorAll("[data-form]").forEach(a=>{a.hidden=false;a.href=FORM_URL});
+const FORM_BASE="https://docs.google.com/forms/d/e/1FAIpQLSfNF_BBjJSeWDf8lqOK0UW_pvlk6qH5YcIFhJWGraVXUMdTiw/viewform";
+const formURL=(kind,topic)=>{const u=new URLSearchParams({usp:"pp_url"});if(kind)u.set("entry.1764590230",kind);if(topic)u.set("entry.1596093997",topic);return FORM_BASE+"?"+u};
+document.querySelectorAll("[data-form]").forEach(a=>{a.hidden=false;a.href=formURL("","シミュレーター")});
 </script>
 <script data-goatcounter="https://ournextworld.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
