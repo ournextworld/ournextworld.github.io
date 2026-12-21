@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>町の仕事を積み上げる — 1万人の町 — Our Next World</title>
+<meta name="description" content="1万人の町を動かすには、1年に何時間の仕事が要る？ 動画で検証した分野から、ひとつずつ積み上げています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="町の仕事を積み上げる — 1万人の町">
+<meta property="og:description" content="1万人の町を動かすには、1年に何時間の仕事が要る？ 動画で検証した分野から、ひとつずつ積み上げています。">
+<meta property="og:url" content="https://ournextworld.github.io/simulator.html">
+<meta property="og:image" content="https://ournextworld.github.io/ogp_sim.jpg">
+<meta property="og:site_name" content="Our Next World">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f1e6; --paper2:#efe5d3; --ink:#2f2820; --ink2:#6c604f; --line:#e0d3bc;
+  --green:#5d7f4a; --blue:#3f6f8f; --amber:#b9802f; --red:#a8513f; --gray:#9a8f80;
+  --rice:#d9b45a; --veg:#7ea35a; --water:#4f9fa3; --extra:#c98a6a; --empty:#e6dccb;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif}
+button,input{font-family:inherit;color:inherit}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:5}
+.logo{font-family:"Kiwi Maru",serif;font-size:19px;letter-spacing:.04em;white-space:nowrap}
+.logo small{font-family:"Zen Maru Gothic";font-size:11px;color:var(--ink2);margin-left:6px;border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.back{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fffaf1;border-radius:99px;padding:5px 12px;white-space:nowrap}
+.proto{margin-left:auto;font-size:11.5px;background:#fff3df;border:1px solid #e3b98a;color:#8a5a2b;border-radius:99px;padding:3px 10px;white-space:nowrap}
+
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:22px;align-items:start}
+.kicker{font-size:12px;color:var(--ink2);letter-spacing:.08em}
+h1{font-family:"Kiwi Maru",serif;font-size:28px;margin:4px 0 8px;line-height:1.4}
+.lead{font-size:14.5px;line-height:1.9;margin:0 0 14px}
+h3{font-size:13px;color:var(--ink2);margin:22px 0 10px;letter-spacing:.06em;border-bottom:1px dashed var(--line);padding-bottom:4px;font-weight:500}
+
+/* map */
+.mapbox{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1;background:#e9dfcc}
+.mapbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s}
+.mapbox .veil{position:absolute;inset:0;background:rgba(247,241,230,.18);pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;padding:0;cursor:pointer}
+.pin .d{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);position:relative;background:var(--gray)}
+.pin.done .d::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #fff;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.pin .t{background:rgba(255,250,241,.95);border:1px solid var(--line);border-radius:99px;font-size:11.5px;padding:2px 9px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.pin.todo .d{background:#fffaf1;color:var(--gray);border:3px dashed #b5aa98;font-size:15px;filter:grayscale(1);opacity:.92}
+.pin.todo .t{color:var(--ink2);font-size:10.5px}
+.pin.sel .t{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mapnote{position:absolute;left:12px;top:12px;background:rgba(255,250,241,.95);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.5;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.mapnote b{font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink2);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+
+/* panel */
+.card{background:#fffaf1;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tg{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;border-radius:6px;padding:2px 6px;vertical-align:middle;white-space:nowrap;margin-left:4px}
+.t-stat{background:var(--blue)}.t-calc{background:var(--amber)}.t-asm{background:#8f7a5a}.t-set{background:#7c6a8f}.t-none{background:var(--gray)}
+
+.progress{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.progress .big{font-size:30px;font-weight:700}
+.segs{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:6px 0 4px}
+.segs span{height:10px;border-radius:3px;background:var(--empty)}
+.segs span.half{background:linear-gradient(90deg,var(--veg) 50%,var(--empty) 50%)}
+.segs span.full{background:var(--water)}
+
+/* stacked bar */
+.stack{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px;background:repeating-linear-gradient(135deg,#efe6d6 0 8px,#f7f0e3 8px 16px)}
+.stack div{height:100%;transition:width .5s cubic-bezier(.2,.7,.2,1);position:relative}
+.stack .unk{flex:1;display:grid;place-items:center;font-size:12px;color:var(--ink2)}
+.rows{display:grid;gap:6px;font-size:13px}
+.row{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center}
+.row i{width:12px;height:12px;border-radius:3px}
+.row .v{font-weight:700;font-variant-numeric:tabular-nums}
+.row small{display:block;font-size:11px;color:var(--ink2);font-weight:400}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px;font-size:13px}
+.total b{font-size:20px}
+
+/* toggles */
+.tog{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed var(--line);cursor:pointer}
+.tog:first-of-type{border-top:none}
+.tog input{width:20px;height:20px;accent-color:var(--red);margin-top:2px}
+.tog b{font-size:13.5px}
+.tog span.ds{display:block;font-size:12px;color:var(--ink2);line-height:1.7}
+
+/* sliders */
+.sl{margin:4px 0 2px}
+.sl label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px}
+.sl label b{font-size:22px}
+input[type=range]{width:100%;accent-color:var(--red);margin:8px 0 2px}
+.scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink2)}
+
+/* months */
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:150px;align-items:end;padding-top:18px}
+.mb{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;border:none;background:none;padding:0;position:relative}
+.mb .col{width:100%;display:flex;flex-direction:column-reverse;border-radius:3px 3px 0 0;overflow:hidden}
+.mb .col div{width:100%;transition:height .4s}
+.mb .n{font-size:9.5px;color:var(--ink2);margin-bottom:2px;font-variant-numeric:tabular-nums}
+.mb .m{font-size:10px;color:var(--ink2);margin-top:3px}
+.mb.sel .m{color:var(--red);font-weight:700}
+.mb.sel .n{color:var(--red);font-weight:700}
+.mb.sel::after{content:"";position:absolute;inset:-4px -2px -2px;border:2px solid var(--red);border-radius:6px;pointer-events:none}
+.mdetail{font-size:13px;line-height:1.8;margin-top:10px;background:var(--paper2);border-radius:10px;padding:10px 12px}
+.mdetail b{font-size:17px}
+
+/* people */
+.dots{width:100%;max-width:340px;margin:10px auto 0;aspect-ratio:1/1;display:block;border-radius:10px;border:1px solid var(--line);background:#fffdf7}
+.pnum{font-size:14px;line-height:1.8;margin-top:10px}
+.pnum b{font-size:24px;color:var(--red)}
+.warn{background:#fff3df;border:1px solid #e9c99a;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.75;color:#6b4a22;margin-top:10px}
+
+.qbox{background:var(--paper2);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.75}
+.qform{display:block;margin-top:8px;font-size:13px;font-weight:700;color:#a8513f;text-decoration:none}
+.qform[hidden]{display:none}
+.qbox::before{content:"🤔 みんなに考えてほしい問い";display:block;font-size:11px;color:var(--ink2);margin-bottom:4px}
+details{background:#fffaf1;border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 12px}
+summary{cursor:pointer;padding:10px 0;font-size:14px;font-weight:500;list-style:none}
+summary::before{content:"＋ ";color:var(--ink2)}
+details[open] summary::before{content:"－ "}
+details>div{padding-bottom:12px;font-size:13px;line-height:1.85}
+details ul{margin:0;padding-left:1.2em}
+details a{color:var(--blue)}
+
+.yourweek{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:6px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  .mapcol{position:static}
+  h1{font-size:23px}
+  .pin .d{width:26px;height:26px;font-size:13px}
+  .pin .t{font-size:10px;padding:1px 6px}
+  .pin.todo .t{display:none}
+}
+@media (min-width:901px){ .mapcol{position:sticky;top:64px} }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" style="color:inherit;text-decoration:none">OUR NEXT WORLD</a>
+  <a class="back" href="town.html">← 町の地図へ</a>
+  <span class="proto">試作版 Ver.0.1</span>
+</header>
+
+<div class="wrap">
+  <!-- left: map -->
+  <div class="mapcol">
+    <div class="kicker">1万人の町｜仕事を積み上げる</div>
+    <h1>町の暮らしを支える仕事、<br>いま、どこまで数えられた？</h1>
+    <p class="lead">1万人の町を動かすには、1年に何時間の仕事が要るんだろう。動画で検証した分野から、ひとつずつ積み上げています。色がついている場所が、数え終わった分野です。</p>
+    <div class="mapbox" id="mapbox">
+      <img src="map.jpg" alt="人口1万人の町の俯瞰図">
+      <div class="veil"></div>
+      <div class="mapnote">数え終わった分野<br><b id="mapCount">2</b> / 9 <span style="font-size:11px;color:var(--ink2)">（食べ物は米と野菜だけ）</span></div>
+      <div id="pins"></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--veg)"></i>数え終わった</span>
+      <span><i style="background:#fffaf1;border:2px dashed #b5aa98"></i>まだ数えていない</span>
+    </div>
+  </div>
+
+  <!-- right: panel -->
+  <div>
+    <div class="card">
+      <div class="progress"><span class="big" id="doneCount">2</span><span>/ 9 分野を数えました</span></div>
+      <div class="segs" id="segs"></div>
+      <div style="font-size:12px;color:var(--ink2);line-height:1.7">食べ物は、米と野菜だけ（肉・魚・小麦・油などはまだ）。</div>
+
+      <h3>町全体の、1年の仕事</h3>
+      <div class="stack" id="stack"></div>
+      <div class="rows" id="rows"></div>
+      <div class="total"><span>今わかっている合計</span><span><b id="sum">0</b> 時間/年 <span class="tg t-calc">試算</span></span></div>
+    </div>
+
+    <h3>数え方を選ぶ</h3>
+    <div class="card" style="padding-top:4px;padding-bottom:4px">
+      <label class="tog"><input type="checkbox" id="optStandby"><div><b>水道の「夜・休日の当番」も仕事に数える</b><span class="tg t-asm">仮定</span><span class="ds">毎日1人が家で待っている時間。年 約8,030時間。待っているだけの時間も「仕事」と呼ぶ？</span></div></label>
+      <label class="tog"><input type="checkbox" id="optPhoto"><div><b>水道メーターの写真を撮る時間を数える</b><span class="tg t-asm">仮定</span><span class="ds">各家が月1回、自分で撮る。年 約2,250時間。家事のひとつ？ それとも町の仕事？</span></div></label>
+      <label class="tog"><input type="checkbox" id="optVeg"><div><b>かぼちゃ・えだまめも入れる</b><span class="tg t-asm">仮定</span><span class="ds">作業時間の公開資料が見つかっていない。10aあたり100時間と仮に置くと、年 約1,870時間。</span></div></label>
+    </div>
+
+    <h3>1回の作業は何時間？</h3>
+    <div class="card">
+      <div class="sl">
+        <label><span>1人1回の作業 <span class="tg t-set">設定</span></span><span><b id="slotH">2</b> 時間</span></label>
+        <input type="range" id="slotRange" min="1" max="4" step="0.5" value="2">
+        <div class="scale"><span>1時間</span><span>この町の決まり：2時間</span><span>4時間</span></div>
+      </div>
+    </div>
+
+    <h3>季節で、どれくらい変わる？</h3>
+    <div class="card">
+      <div style="font-size:12.5px;color:var(--ink2)">1日に必要な「枠」（1枠＝1人×<span class="hval">2</span>時間）。月をタップすると、くわしく見られます。</div>
+      <div class="months" id="months"></div>
+      <div class="mdetail" id="mdetail"></div>
+    </div>
+
+    <h3>あなたなら、週に何時間？</h3>
+    <div class="card">
+      <div class="sl">
+        <label><span>1人が町の仕事をする時間</span><span>週 <b id="weekH">2</b> 時間</span></label>
+        <input type="range" id="weekRange" min="1" max="15" step="1" value="2">
+        <div class="scale"><span>週1時間</span><span>週15時間</span></div>
+      </div>
+      <canvas class="dots" id="dots" width="600" height="600" aria-label="1万人を表す点"></canvas>
+      <div class="pnum" id="pnum"></div>
+      <div class="warn">⚠️ ここに出ているのは、<b>数え終わった2分野（米と野菜・水道）だけ</b>の人数です。電気・住まい・医療・学校・ごみ・物流・衣服はまだ入っていません。灰色の点がどれだけ色づくかは、これからの検証で決まります。</div>
+    </div>
+
+    <h3></h3>
+    <div class="qbox">町の仕事に、週に何時間なら参加してもいいと思う？ そのとき、ほかの時間は何に使いたい？<a class="qform" data-form hidden href="#" target="_blank" rel="noopener">✏️ 考えを送る →</a></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="back" href="town.html">🗺️ 町の地図で、分野ごとの検証を見る</a><a class="back" href="https://www.youtube.com/@ournextworld_jp" target="_blank" rel="noopener">▶ 動画で見る</a></div>
+
+    <h3>もっとくわしく</h3>
+    <details><summary>どうやって計算している？</summary><div id="howTo"></div></details>
+    <details><summary>まだ数えていないもの</summary><div>
+      <ul>
+        <li>分野ごと：電気、住まい（建てる・直す）、医療・介護、学校・保育、ごみ、物流・お店、衣服・日用品</li>
+        <li>食べ物のうち：肉・魚・卵・小麦・油・調味料、加工の工場、町の中で届ける作業、保存・保管、機械の整備、種や資材の調達</li>
+        <li>水道のうち：草刈り、設備の清掃・診断、電気の点検、下水管の入れ替え、機械の入れ替え、学校や店のメーター</li>
+        <li>何歳から何歳の人が、町の仕事を分け合うか</li>
+      </ul></div></details>
+    <details><summary>参考資料・出典</summary><div><ul style="font-size:12.5px">
+      <li><a href="https://www.maff.go.jp/j/tokei/kekka_gaiyou/sakumotu/sakkyou_kome/suiriku/r6/syukaku/index.html" target="_blank" rel="noopener">農林水産省「令和6年産水陸稲の収穫量」</a></li>
+      <li><a href="https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001480360" target="_blank" rel="noopener">農林水産省「米生産費統計」令和6年産</a></li>
+      <li><a href="https://vegetan.alic.go.jp/production-trends/previous-data/r06.html" target="_blank" rel="noopener">農畜産業振興機構「ベジ探」令和6年</a></li>
+      <li><a href="https://www.pref.tottori.lg.jp/secure/434374/" target="_blank" rel="noopener">鳥取県 農業経営指標（野菜）</a>／長野県・千葉県の経営指標</li>
+      <li>水道：南会津町・神奈川県企業庁・日本水道協会・国交省などの資料、各自治体の業務仕様書（くわしくは町のページの水道エリア）</li>
+    </ul></div></details>
+  </div>
+</div>
+
+<script>
+/* ===== データ（試算）。出典：#03 計算メモ、町#04 水道 調査5（2026-12-07 追記） ===== */
+const MON = [1,2,3,4,5,6,7,8,9,10,11,12];
+const DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
+const RICE = [0,0,0,2808,3136,1499,1368,884,3442,243,0,0];           // 担当者（機械を使う）
+const VEG  = [2150,625,1309,3320,4313,7629,6192,8840,7026,6306,5094,2701]; // みんなの募集
+const WATER_YEAR = 4884;   // 水道（毎日の確認30分版）
+const STANDBY = 8030, PHOTO = 2250, VEG_EXTRA = 1870;
+// かぼちゃ・えだまめの月の分け方は分からないので、野菜全体と同じ割合で配る（仮定）
+const VEG_SUM = VEG.reduce((a,b)=>a+b,0);
+
+const FIELDS = [
+  {id:"farm",  em:"🌾", name:"食べ物（米・野菜）", x:62, y:31, state:"half"},
+  {id:"dam",   em:"💧", name:"水道",            x:43, y:16, state:"full"},
+  {id:"power", em:"⚡", name:"電気",            x:85, y:13},
+  {id:"house", em:"🏠", name:"住まい",          x:88, y:47},
+  {id:"hosp",  em:"🏥", name:"医療・介護",      x:68, y:49},
+  {id:"school",em:"🏫", name:"学校・保育",      x:42, y:42},
+  {id:"waste", em:"♻️", name:"ごみ",            x:30, y:62},
+  {id:"station",em:"🚉",name:"物流・お店",      x:17, y:90},
+  {id:"cloth", em:"👕", name:"衣服・日用品",    x:47, y:58},
+];
+
+const $ = s => document.querySelector(s);
+const fmt = n => Math.round(n).toLocaleString("ja-JP");
+const state = {slotH:2, weekH:2, month:new Date().getMonth(), standby:false, photo:false, vegx:false};
+
+function parts(){
+  const p = [
+    {k:"rice",  name:"米",   sub:"田んぼ 約102ha・担当者が機械で", v:RICE.reduce((a,b)=>a+b,0), col:"var(--rice)", tag:"calc"},
+    {k:"veg",   name:"野菜", sub:"16品目・約30ha・みんなの募集", v:VEG_SUM, col:"var(--veg)", tag:"calc"},
+    {k:"water", name:"水道", sub:"点検・修理・管の入れ替えなど", v:WATER_YEAR, col:"var(--water)", tag:"calc"},
+  ];
+  if(state.vegx)   p.push({k:"vegx", name:"かぼちゃ・えだまめ", sub:"10aあたり100時間と仮定", v:VEG_EXTRA, col:"#a9c47f", tag:"asm"});
+  if(state.standby)p.push({k:"stby", name:"水道の当番（待機）", sub:"毎日1人が家で待つ", v:STANDBY, col:"#8cc3c5", tag:"asm"});
+  if(state.photo)  p.push({k:"photo",name:"メーターの写真", sub:"各家が月1回", v:PHOTO, col:"#b9dcdc", tag:"asm"});
+  return p;
+}
+function monthHours(m){
+  let h = RICE[m] + VEG[m] + WATER_YEAR*DAYS[m]/365;
+  if(state.vegx)    h += VEG_EXTRA*VEG[m]/VEG_SUM;
+  if(state.standby) h += STANDBY*DAYS[m]/365;
+  if(state.photo)   h += PHOTO*DAYS[m]/365;
+  return h;
+}
+function monthParts(m){
+  const w = (WATER_YEAR + (state.standby?STANDBY:0) + (state.photo?PHOTO:0))*DAYS[m]/365;
+  const v = VEG[m] + (state.vegx?VEG_EXTRA*VEG[m]/VEG_SUM:0);
+  return {rice:RICE[m], veg:v, water:w};
+}
+const TAGN = {calc:"試算", asm:"仮定"};
+
+/* ---- 地図のピン ---- */
+function drawPins(){
+  $("#pins").innerHTML = FIELDS.map(f=>{
+    const done = !!f.state;
+    const bg = f.state==="half" ? "var(--veg)" : f.state==="full" ? "var(--water)" : "";
+    return `<button class="pin ${done?"done":"todo"}" style="left:${f.x}%;top:${f.y}%" title="${f.name}">
+      <span class="d" style="${bg?`background:${bg}`:""}">${done?f.em:"？"}</span>
+      <span class="t">${f.name}${done?"":"（まだ）"}</span></button>`;
+  }).join("");
+  $("#segs").innerHTML = FIELDS.map(f=>`<span class="${f.state||""}" title="${f.name}"></span>`).join("");
+}
+
+/* ---- 積み上げ ---- */
+function drawStack(){
+  const p = parts(), sum = p.reduce((a,b)=>a+b.v,0);
+  // 棒の全体は「わかっている合計 × 3」を仮の幅にして、右側の「まだ数えていない」を大きく残す（量の推定ではない）
+  const scale = sum*3;
+  $("#stack").innerHTML = p.map(x=>`<div style="width:${x.v/scale*100}%;background:${x.col}" title="${x.name}"></div>`).join("")
+    + `<div class="unk">まだ数えていない 7分野 ＋ 食べ物の残り</div>`;
+  $("#rows").innerHTML = p.map(x=>`<div class="row"><i style="background:${x.col}"></i>
+     <span>${x.name}<span class="tg t-${x.tag}">${TAGN[x.tag]}</span><small>${x.sub}</small></span>
+     <span class="v">${fmt(x.v)} 時間</span></div>`).join("");
+  $("#sum").textContent = fmt(sum);
+  return sum;
+}
+
+/* ---- 月ごと ---- */
+function drawMonths(){
+  const H = state.slotH;
+  const slots = MON.map((_,m)=>monthHours(m)/DAYS[m]/H);
+  const max = Math.max(...slots);
+  $("#months").innerHTML = MON.map((mm,m)=>{
+    const mp = monthParts(m), tot = mp.rice+mp.veg+mp.water, hpx = slots[m]/max*100;
+    const seg = (v,c)=>`<div style="height:${v/tot*100}%;background:${c}"></div>`;
+    return `<button class="mb ${m===state.month?"sel":""}" data-m="${m}">
+      <span class="n">${Math.ceil(slots[m])}</span>
+      <span class="col" style="height:${Math.max(2,hpx)}%">${seg(mp.rice,"var(--rice)")}${seg(mp.veg,"var(--veg)")}${seg(mp.water,"var(--water)")}</span>
+      <span class="m">${mm}</span></button>`;
+  }).join("");
+  $("#months").querySelectorAll(".mb").forEach(b=>b.onclick=()=>{state.month=+b.dataset.m;drawMonths()});
+  const m = state.month, mp = monthParts(m), d = DAYS[m];
+  const busiest = slots.indexOf(max), calm = slots.indexOf(Math.min(...slots));
+  $("#mdetail").innerHTML = `<b>${m+1}月</b>の1日：約 <b>${Math.ceil(slots[m])}</b> 枠<br>
+    米 ${Math.ceil(mp.rice/d/H)}枠（担当者）・野菜 ${Math.ceil(mp.veg/d/H)}枠・水道 ${Math.ceil(mp.water/d/H)}枠<br>
+    <span style="color:var(--ink2);font-size:12px">いちばん忙しいのは${busiest+1}月（約${Math.ceil(max)}枠）、いちばん少ないのは${calm+1}月（約${Math.ceil(slots[calm])}枠）。1年の中で約${Math.round(max/slots[calm])}倍ちがう。</span>`;
+  document.querySelectorAll(".hval").forEach(e=>e.textContent=H);
+}
+
+/* ---- 1万人の点 ---- */
+function drawPeople(sum){
+  const wk = state.weekH;
+  const avg = sum/(wk*52);
+  const slots = MON.map((_,m)=>monthHours(m)/DAYS[m]);  // 1日の時間
+  const peakDay = Math.max(...slots), peakM = slots.indexOf(peakDay);
+  const peak = peakDay*7/wk;
+  const c = $("#dots"), g = c.getContext("2d"), N = 100, s = c.width/N;
+  g.clearRect(0,0,c.width,c.height);
+  const nAvg = Math.round(avg), nPeak = Math.round(peak);
+  for(let i=0;i<10000;i++){
+    const x=i%N, y=Math.floor(i/N);
+    g.fillStyle = i<nAvg ? "#a8513f" : i<nPeak ? "#e2a48f" : "#e6dccb";
+    g.beginPath(); g.arc(x*s+s/2, y*s+s/2, s*0.36, 0, Math.PI*2); g.fill();
+  }
+  $("#pnum").innerHTML = `1人が週${wk}時間ずつなら、<br>1年の平均で <b>${fmt(avg)}</b> 人。
+    いちばん忙しい${peakM+1}月は <b style="font-size:18px;color:#c97a5f">${fmt(peak)}</b> 人。
+    <span class="tg t-calc">試算</span>
+    <div style="font-size:12px;color:var(--ink2)">点1つ＝1人（全部で1万人）。濃い色＝1年の平均、うすい色＝忙しい月に増える分。</div>`;
+}
+
+function howTo(sum){
+  $("#howTo").innerHTML = `
+  <ul>
+    <li><b>米</b>：町で必要な量 約552t ÷ 10aあたり540kg ＝ 約102ha。102.3ha × 13.08時間/10a（米生産費統計・作付規模15〜20ha）＝ 13,381時間。機械を使う前提で、担当者が受け持つ。</li>
+    <li><b>野菜</b>：18品目それぞれ「必要な量 ÷（1−ロス10%）÷ 10aあたり収量」で面積を出し、県の経営指標の作業時間をかけた。かぼちゃ・えだまめを除く16品目で 55,505時間。</li>
+    <li><b>水道</b>：仕事を「毎日・定期・臨時・管の入れ替え」に分けて積み上げ、年 約4,884時間（毎日の確認は30分）。管の入れ替えを除くと約2,900時間。</li>
+    <li><b>枠</b>：1日の時間 ÷ 1回の作業時間（この町では2時間）。</li>
+    <li><b>人数</b>：1年の時間 ÷（週の時間 × 52週）。忙しい月は、その月の1日の時間 × 7 ÷ 週の時間。</li>
+  </ul>
+  <p style="margin:8px 0 0">すべて、統計と仮定を組み合わせた試算です。今の合計は <b>${fmt(sum)}時間/年</b>。</p>`;
+}
+
+function render(){
+  const sum = drawStack();
+  drawMonths(); drawPeople(sum); howTo(sum);
+}
+$("#slotRange").oninput = e=>{state.slotH=+e.target.value;$("#slotH").textContent=state.slotH;drawMonths()};
+$("#weekRange").oninput = e=>{state.weekH=+e.target.value;$("#weekH").textContent=state.weekH;render()};
+$("#optStandby").onchange = e=>{state.standby=e.target.checked;render()};
+$("#optPhoto").onchange = e=>{state.photo=e.target.checked;render()};
+$("#optVeg").onchange = e=>{state.vegx=e.target.checked;render()};
+drawPins(); render();
+/* アイデア投稿フォーム（Googleフォーム）の URL。入れると「考えを送る」が出る */
+const FORM_URL="";
+if(FORM_URL)document.querySelectorAll("[data-form]").forEach(a=>{a.hidden=false;a.href=FORM_URL});
+</script>
+<script data-goatcounter="https://ournextworld.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

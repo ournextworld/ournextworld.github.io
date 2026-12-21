@@ -7,6 +7,11 @@
 <meta name="description" content="人生に、もう少しワクワクがほしい人へ。当たり前の社会を、いっしょに組み替えてみる。町、学校、暮らしを想像して検証中。">
 <meta property="og:title" content="Our Next World — 社会をおもしろくする計画">
 <meta property="og:description" content="人生に、もう少しワクワクがほしい人へ。当たり前の社会を、いっしょに組み替えてみる。町、学校、暮らしを想像して検証中。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ournextworld.github.io/">
+<meta property="og:image" content="https://ournextworld.github.io/ogp.jpg">
+<meta property="og:site_name" content="Our Next World">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +108,23 @@ section.s{padding:84px 0}
 .end p{color:var(--ink2);margin:0 0 28px}
 .sns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .sns a{text-decoration:none;border:1px solid var(--ink);border-radius:99px;padding:9px 18px;font-size:14px;background:#fff}
+.prog{margin:4px 0 14px;font-size:12.5px;color:var(--ink2)}
+.prog b{font-size:18px;color:var(--ink)}
+.prog .bar{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:5px}
+.prog .bar span{height:7px;border-radius:3px;background:#e6dccb}
+.prog .bar .on{background:#7ea35a}
+.prog .bar .half{background:linear-gradient(90deg,#7ea35a 50%,#e6dccb 50%)}
+.townbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cta.ghost{background:transparent;border:1px solid currentColor}
+.town .prog{color:rgba(244,239,230,.75)}
+.town .prog b{color:#fff}
+.town .prog .bar span{background:rgba(244,239,230,.18)}
+.town .prog .bar .on{background:#7ea35a}
+.town .prog .bar .half{background:linear-gradient(90deg,#7ea35a 50%,rgba(244,239,230,.18) 50%)}
+.town .cta.ghost{background:transparent;color:#f4efe6;border:1px solid rgba(244,239,230,.6)}
+.sns a.yt{background:#c4302b;color:#fff;border-color:#c4302b;font-weight:700}
+.formbtn{display:inline-block;margin:0 0 18px;text-decoration:none;background:#e0684b;color:#fff;border-radius:99px;padding:12px 24px;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(224,104,75,.3)}
+[data-form][hidden]{display:none !important}
 footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
 
 /* sheet */
@@ -338,7 +360,9 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
         <div class="st"><small>1万人の水道を支える人</small><b>1日 約7人</b><i>試算</i></div>
         <div class="st"><small>今日の、畑のお手伝い</small><b>約<span id="slots">–</span>枠</b><i>試算</i></div>
       </div>
-      <a class="cta" href="town.html">町を探索する →</a>
+      <div class="prog"><b>2</b> / 9 分野を数えました（食べ物は米と野菜だけ）
+        <div class="bar"><span class="half"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="townbtns"><a class="cta" href="town.html">町を探索する →</a><a class="cta ghost" href="simulator.html">町の仕事を積み上げる →</a></div>
     </div>
   </div>
 </div></section>
@@ -363,12 +387,13 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
     <p class="voice">「無理にお金の競争に参加しなくても生きられる社会。両方やってもいい。」</p>
     <p style="font-weight:700;margin:14px 0 6px">よく聞かれる疑問</p>
     <div class="faq">
-          <details><summary><span class="tg t-calc">試算あり</span>1階（生活の土台）は、誰がつくるの？</summary><div>町の人が、できる時間にみんなで分担する仕組みを考えています。食べ物は、1万人分の米と野菜に必要な作業時間を試算しました。<a class="ilink" href="town.html">📋 町の「今日の募集」を見る →</a></div></details>
+          <details><summary><span class="tg t-calc">試算あり</span>1階（生活の土台）は、誰がつくるの？</summary><div>町の人が、できる時間にみんなで分担する仕組みを考えています。食べ物は、1万人分の米と野菜に必要な作業時間を試算しました。<a class="ilink" href="town.html">📋 町の「今日の募集」を見る →</a> <a class="ilink" href="simulator.html">🧮 町の仕事を積み上げてみる →</a></div></details>
           <details><summary><span class="tg t-hyp">構想</span>お金の競争は、なくなるの？</summary><div>なくなりません。参加するかどうかを自分で選べるようにする、というのがこの町の考え方です。</div></details>
           <details><summary><span class="tg t-none">これから</span>財源はどうするの？国債や借金は？</summary><div>まだ答えを出せていない、いちばん大きな宿題です。生活の土台のうち、どこまでをお金を使わずに回せるのかを町の検証で確かめながら、考えていきます。</div></details>
           <details><summary><span class="tg t-none">これから</span>誰もやりたがらない仕事はどうするの？</summary><div>これから考えます。検証が進んだら、ここに追加します。</div></details>
           <details><summary><span class="tg t-none">これから</span>今の農家さんや作り手の収入はどうなるの？</summary><div>今の社会からこの町の仕組みへ、どう移っていくのか。これから考えるテーマです。</div></details>
         </div>
+        <p data-form hidden style="font-size:13px;margin:10px 0 0">ほかにも疑問や反対意見があれば、ぜひ教えてください。答えが出たものから、ここに追加します。 <a class="ilink" data-form-link href="#" target="_blank" rel="noopener">疑問・反対意見を送る →</a></p>
       
   </div></details>
 </div></section>
@@ -394,9 +419,14 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
   <div class="num rv">05</div>
   <h2 class="rv">あなたなら、<wbr>どんな世界をつくる？</h2>
   <p class="rv">まだ完成していない社会。だからこそ、いっしょに考えたい。</p>
-  <div class="sns rv"><a href="#" aria-disabled="true">YouTube</a><a href="#" aria-disabled="true">Instagram</a><a href="#" aria-disabled="true">X</a><a href="#" aria-disabled="true">Threads</a></div>
-  <p style="font-size:12px;margin-top:10px">（SNSのリンクは準備中）</p>
+  <a class="formbtn rv" data-form data-form-link hidden href="#" target="_blank" rel="noopener">アイデアを送る ✏️</a>
+  <div class="sns rv"><a class="yt" href="https://www.youtube.com/@ournextworld_jp" target="_blank" rel="noopener">▶ YouTube で動画を見る</a></div>
 </div></div>
+<script>
+/* アイデア投稿フォームの URL（Googleフォーム）。入れると「アイデアを送る」などのボタンが出る */
+const FORM_URL="";
+if(FORM_URL)document.querySelectorAll("[data-form]").forEach(e=>{e.hidden=false;(e.matches("[data-form-link]")?[e]:e.querySelectorAll("[data-form-link]")).forEach(a=>a.href=FORM_URL)});
+</script>
 <footer>© Our Next World ／ 「人口1万人の町」は架空の町のシミュレーションです</footer>
 
 <div class="sheet" id="sheet" hidden><div class="sh" role="dialog" aria-modal="true"><button class="x" id="sx" aria-label="閉じる">✕</button><div id="sc"></div></div></div>
