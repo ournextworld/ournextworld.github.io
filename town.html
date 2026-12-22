@@ -1080,6 +1080,8 @@ document.querySelectorAll(".hs").forEach(h=>h.addEventListener("click",()=>{$("#
 
 welcome();
 startView();
+/* トップの地図の印から来たとき（town.html#dam など）は、その場所を開く */
+{const id=location.hash.slice(1);if(byId[id]){$("#icardWrap").hidden=true;openPlace(id)}}
 
 $("#exSlots").textContent=slotsFor(TODAY.getMonth(),TODAY.getFullYear());
 document.querySelectorAll(".hs").forEach(h=>h.addEventListener("click",hideHint));
