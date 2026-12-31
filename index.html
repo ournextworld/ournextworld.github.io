@@ -307,6 +307,12 @@ footer{text-align:center;font-size:12px;color:var(--ink2);padding:24px 0 34px}
 .faq details>div{padding-bottom:12px}
 .t-calc{background:#b98a3a}.t-none{background:#9a8f80}
 .ilink{text-decoration:none;color:inherit}
+.nts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ntc{display:block;text-decoration:none;background:var(--b);border-radius:18px;padding:16px 18px 18px}
+.ntc small{display:block;font-size:12px;font-weight:700;color:var(--c)}
+.ntc b{display:block;font-family:"Kiwi Maru",serif;font-weight:500;font-size:18px;line-height:1.5;color:var(--c);margin:4px 0 6px;word-break:auto-phrase}
+.ntc span{display:block;font-size:14px;line-height:1.75}
+@media(max-width:860px){.nts{grid-template-columns:1fr 1fr}}
 /* v3：押さなくても、町の動き方とこれからが伝わる形 */
 section[id],#join{scroll-margin-top:50px}
 .herobtns{display:flex;flex-wrap:wrap;gap:10px}
@@ -353,10 +359,11 @@ section[id],#join{scroll-margin-top:50px}
  .day li>b{font-size:15.5px;padding:0 11px}.day li>span{font-size:13px;padding:4px 11px 0}
  .road{grid-template-columns:1fr;gap:10px}
  .swipe{display:inline;font-size:13px;white-space:nowrap}
- .cards,.flow,.why3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px;scroll-padding:0 20px;gap:12px}
+ .cards,.flow,.why3,.nts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px;scroll-padding:0 20px;gap:12px}
  .cards>.card{flex:0 0 76%;scroll-snap-align:start}
  .flow>li{flex:0 0 68%;scroll-snap-align:start}
  .why3>.w3{flex:0 0 78%;scroll-snap-align:start}
+ .nts>.ntc{flex:0 0 80%;scroll-snap-align:start}
  .maker{margin-top:8px}
  #wilist>img{display:none}
 }
@@ -367,7 +374,7 @@ section[id],#join{scroll-margin-top:50px}
 
 <header><div class="wrap hd">
   <a class="logo" href="#top">OUR <span>NEXT</span> WORLD</a>
-  <nav><a href="#about" class="hide-s">この計画のこと</a><a href="#town">1万人の町</a><a href="#next" class="hide-xs">これから</a><a href="#join" class="navjoin">できること</a></nav>
+  <nav><a href="#about" class="hide-s">この計画のこと</a><a href="#town">1万人の町</a><a href="notes.html" class="hide-xs">考えノート</a><a href="#next" class="hide-s">これから</a><a href="#join" class="navjoin">できること</a></nav>
 </div></header>
 
 <div class="hero" id="top">
@@ -438,7 +445,7 @@ section[id],#join{scroll-margin-top:50px}
     <p>理想を描くだけで終わらせず、実際に日本の社会を変えていきたい。</p>
     <a class="tolink" href="#next">これからの道のりを見る ↓</a>
   </div></details>
-  <div class="maker rv"><img src="kaho.webp" alt="考えごとをするかほと、トイプードルのわらび" loading="lazy"><div><div class="mk">つくっている人</div><b>かほ</b><p>生きることを考えていたら、社会の仕組みを一から考えることになった人。相棒は、トイプードルのわらび。</p></div></div>
+  <div class="maker rv"><img src="kaho.webp" alt="考えごとをするかほと、トイプードルのわらび" loading="lazy"><div><div class="mk">つくっている人</div><b>かほ</b><p>生きることを考えていたら、社会の仕組みを一から考えることになった人。相棒は、トイプードルのわらび。</p><a class="tolink" href="notes.html">いま考えていることを読む →</a></div></div>
 </div></section>
 
 <section class="s band" id="town"><div class="wrap">
@@ -485,8 +492,16 @@ section[id],#join{scroll-margin-top:50px}
   </div>
   </div></section>
 
+<section class="s" id="notes" style="padding-top:20px"><div class="wrap">
+  <div class="num rv">04 — 考えていること</div>
+  <h2 class="rv">いま、<wbr>こんなことを考えてる。</h2>
+  <p class="lead rv">動画になる前の考えも、まだ迷っていることも、ノートに書いています。</p>
+  <div class="nts" id="nts"></div>
+  <p class="rv" style="text-align:center;margin:20px 0 0"><a class="cta dark" href="notes.html"><span id="ntn">考えノートを全部読む →</span></a></p>
+</div></section>
+
 <section class="s core" style="padding-top:20px"><div class="wrap">
-  <div class="num rv">04 — この計画が目指すこと</div>
+  <div class="num rv">05 — この計画が目指すこと</div>
   <h2 class="rv">生きるために、<wbr>時間を使える社会。</h2>
   <div class="three">
     <div class="rv k1"><em>🍚</em><b>生活の土台は、みんなで</b><span>食べる・住む・水・電気。生きるために必要なものは、みんなで支える。</span></div>
@@ -517,7 +532,7 @@ section[id],#join{scroll-margin-top:50px}
 </div></section>
 
 <section class="s" id="whatif" style="padding-top:20px"><div class="wrap">
-  <div class="num rv">05 — どこから見ても、つながっている</div>
+  <div class="num rv">06 — どこから見ても、つながっている</div>
   <h2 class="rv">小さな問いから、<wbr>社会の仕組みまで。</h2>
   <p class="lead rv">動画も、投稿も、このサイトも。ぜんぶ、同じ一つの計画につながっています。</p>
   <ol class="flow">
@@ -547,7 +562,7 @@ section[id],#join{scroll-margin-top:50px}
 </div></section>
 
 <section class="s band" id="next"><div class="wrap">
-  <div class="num rv">06 — これから</div>
+  <div class="num rv">07 — これから</div>
   <h2 class="rv">だから、これから<wbr>どうなるの？</h2>
   <p class="lead rv">考えるだけで、終わらせない。この順番で進めていきます。</p>
   <ol class="road">
@@ -559,7 +574,7 @@ section[id],#join{scroll-margin-top:50px}
 </div></section>
 
 <div class="end" id="join"><div class="wrap">
-  <div class="num rv">07 — いま、できること</div>
+  <div class="num rv">08 — いま、できること</div>
   <h2 class="rv">今日から、<wbr>できること。</h2>
   <p class="rv">ひとりで考えるより、話す人が増えるほど、<wbr>思いつくことも、できることも広がっていく。</p>
   <div class="join3">
@@ -614,7 +629,13 @@ document.getElementById("shCopy").onclick=e=>{const b=e.currentTarget;navigator.
 <div class="sheet" id="sheet" hidden><div class="sh" role="dialog" aria-modal="true"><button class="x" id="sx" aria-label="閉じる">✕</button><div id="sc"></div></div></div>
 
 <script src="videos.js"></script>
+<script src="notes.js"></script>
 <script>
+/* 考えノートから、トップに出すもの（id を入れかえると変わる） */
+const TOP_NOTES=["purpose","unpaid","clothes","kind","talent","choose"];
+document.getElementById("nts").innerHTML=TOP_NOTES.map(id=>{const n=noteById[id],g=noteGroup(n);return `<a class="ntc rv" href="notes.html#n-${id}" style="--c:${g.c};--b:${g.b}"><small>${g.e} ${g.t}</small><b>${n.t}</b><span>${n.s}</span></a>`}).join("");
+document.getElementById("ntn").textContent=`考えノートを全部読む（${NOTES.length}こ）→`;
+document.querySelectorAll('a[href^="notes.html"]').forEach(l=>l.addEventListener("click",()=>gcEvent("go-notes","考えノートへ進んだ")));
 const TH={
  time:{k:"暮らしと時間",t:"時間に追われない暮らし",d:"目覚ましではなく、自然に目が覚める朝。生活の心配が減ったら、1日の使い方はどう変わるだろう？",main:"w07",next:["t00"],to:["work","life"]},
  work:{k:"働き方",t:"新しい働き方",d:"1時間ならできることも、毎日8時間だと続かない。仕事を人間に合わせて考えたら？",main:"t03",next:["t05","t02"],soon:"画像投稿「1時間ならできる。でも、8時間だったら？」も準備中",to:["time","school"]},
