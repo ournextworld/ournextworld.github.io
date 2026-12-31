@@ -78,7 +78,7 @@ $("#jump").innerHTML=NOTE_GROUPS.map(g=>`<a href="#${g.id}" style="--c:${g.c};--
 $("#main").innerHTML=NOTE_GROUPS.map(g=>`<section class="grp" id="${g.id}" style="--c:${g.c};--b:${g.b}"><h2>${g.e} ${g.t}</h2><div class="list">${NOTES.filter(n=>n.g===g.id).map(n=>`<article class="nt" id="n-${n.id}"><h3>${n.t}</h3><p>${n.s}</p>
 ${n.m?`<details><summary>つづきを読む</summary>${n.m.map(x=>`<p>${x}</p>`).join("")}</details>`:""}
 ${n.q?`<div class="open"><b>まだ、わからないこと</b><ul>${n.q.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}
-${n.v?vRow(n.v):""}
+${n.v?[].concat(n.v).map(v=>vRow(v)).join(""):""}
 <div class="lk">${n.p?`<a href="town.html#${n.p}">町のこの場所を見る</a>`:""}<a href="${formURL("",n.f)}" data-send="${n.id}" target="_blank" rel="noopener">考えを送る</a></div></article>`).join("")}</div></section>`).join("");
 $("#send").href=formURL("アイデア","町全体");
 document.addEventListener("click",e=>{const a=e.target.closest("[data-send],#send");if(a)gcEvent("note-send"+(a.dataset.send?"-"+a.dataset.send:""),"考えノートからフォーム")});

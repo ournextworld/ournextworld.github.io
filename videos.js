@@ -19,7 +19,21 @@ const VIDEOS={
   s04:  {yt:"cfytBmkcLuw",s:"未来の学校 #04",t:"Tシャツ1枚で、いくつの勉強ができる？"},
   w03:  {yt:"-778hWINgvc",s:"WHAT IF? #03",t:"もっと、いろんな人生を生きられたら？"},
   w07:  {yt:"MzEah3XrMrA",s:"WHAT IF? #07",t:"不安が消えたら、何をする？"},
-  o08:  {yt:"NfkisN7T6zs",s:"WHAT IF?",t:"なぜ？なぜ？・なんでも経験"}
+  o08:  {yt:"NfkisN7T6zs",s:"WHAT IF? #01",t:"当たり前って、なんで？"},
+  /* Instagram のリール（YouTube では限定公開） */
+  r01:  {yt:"RJkeg_smMHI",s:"リール",t:"1時間ならできる。でも、8時間だったら？"},
+  r02:  {yt:"Mse5RrkuPnw",s:"リール",t:"ちゃんとしたものほど、高い！"},
+  r03:  {yt:"nftHe_lBqjc",s:"リール",t:"起こされる朝、起きる朝"},
+  r04:  {yt:"eFqmmos2_aI",s:"リール",t:"地球が良くなるって、どういうこと？"},
+  /* 横長動画から作ったショート */
+  h01:  {yt:"l5Z7JLjtcVQ",s:"ショート",t:"好きな仕事を、給料であきらめたこと、ある？"},
+  h02:  {yt:"MeQQhOGmPZ4",s:"ショート",t:"便利になったのに、なんでこんなに忙しいんだろう？"},
+  h03:  {yt:"66zPfId9XGg",s:"ショート",t:"選挙に行っても、どうせ何も変わらない？"},
+  h04:  {yt:"2blVmDAuDgE",s:"ショート",t:"人生って、もっと自由なものであっていいと思う"},
+  h05:  {yt:"mSy8lNvISMg",s:"ショート",t:"お金がないと、何もできない？"},
+  h06:  {yt:"AxwiswUjuvo",s:"ショート",t:"今の仕組みの中で、がんばり続けなくて、よくない？"},
+  /* 横長の動画（wide:1 をつけると横長で再生） */
+  y02:  {yt:"HM6vA-NiwiM",s:"横長の動画",t:"社会の形は、わたしたちで変えられる？",wide:1}
 };
 /* 町づくりを最初から順番に見る順番 */
 const TOWN_ORDER=["start","t00","t01","n01","t02","t021","t022","t03","t05"];
@@ -41,7 +55,7 @@ document.addEventListener("click",e=>{
   const id=b.dataset.v,v=VIDEOS[id];if(!v)return;
   vStopAll();
   const wrap=document.createElement("div");wrap.className="vplayer";wrap.dataset.orig=b.outerHTML;
-  wrap.innerHTML=`<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&playsinline=1&rel=0" title="${v.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vmeta"><small>${v.s}</small><b>${v.t}</b><a href="https://youtube.com/shorts/${v.yt}" target="_blank" rel="noopener">YouTubeで開く ↗</a></div>`;
+  wrap.innerHTML=`<div class="vframe${v.wide?" wide":""}"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&playsinline=1&rel=0" title="${v.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vmeta"><small>${v.s}</small><b>${v.t}</b><a href="https://youtube.com/${v.wide?"watch?v=":"shorts/"}${v.yt}" target="_blank" rel="noopener">YouTubeで開く ↗</a></div>`;
   b.replaceWith(wrap);
   gcEvent("video-"+id,"動画：" + v.t);
 });
@@ -62,6 +76,7 @@ document.addEventListener("click",e=>{
 .vgo{flex:none;width:30px;height:30px;border-radius:50%;background:#e0684b;color:#fff;display:grid;place-items:center;font-size:12px;padding-left:2px}
 .vplayer{margin:0 0 12px}
 .vframe{width:100%;max-width:300px;aspect-ratio:9/16;margin:0 auto;border-radius:16px;overflow:hidden;background:#000}
+.vframe.wide{max-width:none;aspect-ratio:16/9}
 .vframe iframe{width:100%;height:100%;border:0;display:block}
 .vmeta{max-width:300px;margin:8px auto 0;font-size:14px;line-height:1.5}
 .vmeta small{color:#6c604f;opacity:1}

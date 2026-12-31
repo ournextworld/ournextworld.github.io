@@ -368,6 +368,13 @@ section[id],#join{scroll-margin-top:50px}
  #wilist>img{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pin.hotpin{animation:none}}
+.shorts{display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:20px;max-width:600px;margin:0 auto 30px}
+.shorts button{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.shorts span{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#1f2a33}
+.shorts img{width:100%;height:100%;object-fit:cover;display:block}
+.shorts i{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.94);color:#c8553d;display:grid;place-items:center;font-size:12px;font-style:normal;padding-left:2px}
+.shorts b{display:block;margin-top:8px;font-size:13px;line-height:1.55;font-weight:700}
+@media(max-width:640px){.shorts{gap:10px}.shorts b{font-size:12px}}
 </style>
 </head>
 <body>
@@ -400,6 +407,8 @@ section[id],#join{scroll-margin-top:50px}
     </button>
     <div class="ycap"><small>横長の動画</small><b>社会の形は、わたしたちで変えられる？</b><span>なぜ社会を見直すのか。どんな社会を考えているのか。この計画の全体を、1本で。</span></div>
   </div>
+  <p class="yonext rv">まずは1分だけ、という人は。</p>
+  <div class="shorts rv" id="shorts"></div>
   <p class="yonext rv">はじまりの話は、こちらの短い動画で。</p>
   <button class="start rv" data-c="start" style="margin-bottom:26px">
     <span class="sth"><img src="https://i.ytimg.com/vi/-_tzVJRJ47w/hqdefault.jpg" alt=""><i>▶</i></span>
@@ -542,7 +551,7 @@ section[id],#join{scroll-margin-top:50px}
     <li class="rv f-yt"><em>🎬</em><small>横長の動画（YouTube）</small><b>全体を知る</b><span>なぜ社会を見直すのか。どんな社会を考えているのか。</span><a href="#yoko">動画を見る ↑</a></li>
   </ol>
   <div class="chain rv"><div class="ck">たとえば、こんなふうにつながる</div>
-    <a href="#" data-c="8h">「8時間働くのは、当たり前？」</a><span>→</span><a href="#" data-c="work">新しい働き方を想像する</a><span>→</span><a href="simulator.html">1日2時間なら、町は回る？</a>
+    <a href="#" data-c="r01">「8時間働くのは、当たり前？」</a><span>→</span><a href="#" data-c="work">新しい働き方を想像する</a><span>→</span><a href="simulator.html">1日2時間なら、町は回る？</a>
   </div>
   <div class="wi" id="wilist" style="margin-top:44px">
   <img class="rv" src="c_whatif.jpg" alt="">
@@ -550,12 +559,13 @@ section[id],#join{scroll-margin-top:50px}
     <h3 class="wih rv">そもそも、<wbr>社会ってなんだろう？</h3>
     <p class="rv" style="margin:0"><span class="wilogo">WHAT IF?</span>　お金、時間、仕事、人間の可能性。今までの常識を、ちょっと違う角度から。</p>
     <div class="qs">
-      <button class="rv" data-c="w03">もっと、いろんな人生を生きられたら？<small class="vd">▶ 動画</small></button>
       <button class="rv" data-c="w07">不安が消えたら、何をする？<small class="vd">▶ 動画</small></button>
-      <button class="rv" data-c="o08">なぜ？なぜ？・なんでも経験<small class="vd">▶ 動画</small></button>
-      <details class="wimore"><summary>準備中の問いを見る（3）</summary><div class="qs"><button data-c="8h">1時間ならできる。でも、8時間だったら？<small>画像投稿・準備中</small></button>
-      <button data-c="earth">地球が良くなるって、どういうこと？<small>画像投稿・準備中</small></button>
-      <button data-c="livetime">生きるための時間<small>画像投稿・準備中</small></button></div></details>
+      <button class="rv" data-c="w03">もっと、いろんな人生を生きられたら？<small class="vd">▶ 動画</small></button>
+      <button class="rv" data-c="r01">1時間ならできる。でも、8時間だったら？<small class="vd">▶ 動画</small></button>
+      <button class="rv" data-c="r04">地球が良くなるって、どういうこと？<small class="vd">▶ 動画</small></button>
+      <details class="wimore"><summary>ほかの問いも見る（3）</summary><div class="qs"><button data-c="o08">当たり前って、なんで？<small class="vd">▶ 動画</small></button>
+      <button data-c="r02">ちゃんとしたものほど、高い！<small class="vd">▶ 動画</small></button>
+      <button data-c="r03">起こされる朝、起きる朝<small class="vd">▶ 動画</small></button></div></details>
     </div>
   </div>
   </div>
@@ -636,30 +646,28 @@ const TOP_NOTES=["purpose","unpaid","clothes","kind","talent","choose"];
 document.getElementById("nts").innerHTML=TOP_NOTES.map(id=>{const n=noteById[id],g=noteGroup(n);return `<a class="ntc rv" href="notes.html#n-${id}" style="--c:${g.c};--b:${g.b}"><small>${g.e} ${g.t}</small><b>${n.t}</b><span>${n.s}</span></a>`}).join("");
 document.getElementById("ntn").textContent=`考えノートを全部読む（${NOTES.length}こ）→`;
 document.querySelectorAll('a[href^="notes.html"]').forEach(l=>l.addEventListener("click",()=>gcEvent("go-notes","考えノートへ進んだ")));
+/* 01 の横長動画の下に並べるショート（詰め込まない。3本まで。入れかえるときは id を替える） */
+document.getElementById("shorts").innerHTML=["h02","h03","h05"].map(id=>`<button data-c="${id}"><span><img src="${vThumb(id)}" alt="" loading="lazy"><i>▶</i></span><b>${VIDEOS[id].t}</b></button>`).join("");
 const TH={
- time:{k:"暮らしと時間",t:"時間に追われない暮らし",d:"目覚ましではなく、自然に目が覚める朝。生活の心配が減ったら、1日の使い方はどう変わるだろう？",main:"w07",next:["t00"],to:["work","life"]},
- work:{k:"働き方",t:"新しい働き方",d:"1時間ならできることも、毎日8時間だと続かない。仕事を人間に合わせて考えたら？",main:"t03",next:["t05","t02"],soon:"画像投稿「1時間ならできる。でも、8時間だったら？」も準備中",to:["time","school"]},
+ time:{k:"暮らしと時間",t:"時間に追われない暮らし",d:"目覚ましではなく、自然に目が覚める朝。生活の心配が減ったら、1日の使い方はどう変わるだろう？",main:"w07",next:["r03","t00"],to:["work","life"]},
+ work:{k:"働き方",t:"新しい働き方",d:"1時間ならできることも、毎日8時間だと続かない。仕事を人間に合わせて考えたら？",main:"t03",next:["r01","t05","t02"],to:["time","school"]},
  life:{k:"人間の可能性",t:"もっと面白い人生",d:"畑、お店、ものづくり、学び。いろんなことに触れられたら、人生はもっと面白くなるかもしれない。",main:"w03",next:["o08"],to:["school","work"]},
  school:{k:"学び",t:"未来の学校",d:"みんなに必要なことは、みんなで学ぶ。その先は、一人ひとりが自分の道を選ぶ。",main:"s01",next:["s02","s03","s04"],to:["life","time"]}
 };
-const IMG={earth:"地球が良くなるって、どういうこと？",livetime:"生きるための時間","8h":"1時間ならできる。でも、8時間だったら？"};
 const sheet=document.getElementById("sheet"),sc=document.getElementById("sc");
 function openC(c){
   let h="";
   if(TH[c]){const x=TH[c];
     h=`<div class="num">${x.k}</div><h3>${x.t}</h3><p>${x.d}</p>${vBig(x.main)}
     ${x.next.length?`<h4>次に見てほしい動画</h4>${x.next.map(id=>vRow(id)).join("")}`:""}
-    ${x.soon?`<div class="soon">📷 ${x.soon}</div>`:""}
     <h4>次は、こんな未来も</h4><div class="nexts">${x.to.map(k=>`<button class="card th-${k==="time"?"home":k}" data-c="${k}">${TH[k].t} →</button>`).join("")}</div>`;
     gcEvent("theme-"+c,"テーマ："+x.t);
   }else if(c==="start"){
     h=`<div class="num">この計画のはじまり</div><h3>そのいつかって、いつ？</h3><p>町や学校の話の前に。なぜ、社会の仕組みから考えてみようと思ったのか。</p>${vBig("start")}
     <h4>次は、こんな未来も</h4><div class="nexts">${["time","work","life","school"].map(k=>`<button class="card th-${k==="time"?"home":k}" data-c="${k}">${TH[k].t} →</button>`).join("")}</div>`;
   }else if(VIDEOS[c]){
-    h=`<div class="num">WHAT IF?</div><h3>${VIDEOS[c].t}</h3>${vBig(c)}`;
-  }else{
-    h=`<div class="num">WHAT IF?</div><h3>${IMG[c]}</h3><div class="soon">📷 画像投稿：近日、ここで読めるようになります</div>`;
-  }
+    h=`<div class="num">${/^h/.test(c)?"この計画のこと":"WHAT IF?"}</div><h3>${VIDEOS[c].t}</h3>${vBig(c)}`;
+  }else return;
   sc.innerHTML=h;sheet.hidden=false;sheet.querySelector(".sh").scrollTop=0;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){e.preventDefault();openC(b.dataset.c)}});
